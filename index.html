@@ -1,0 +1,3047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdduGo Lite</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen transition-colors duration-200 pb-20" id="bodyRoot">
+
+    <!-- AUTH SCREEN -->
+    <div id="authScreen" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 transform transition-all">
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full mb-3 text-3xl font-bold shadow-inner">
+                    🚀
+                </div>
+                <h1 class="text-2xl font-bold text-slate-900">EdduGo Lite</h1>
+                <p class="text-sm text-slate-500 mt-1">Plataforma con Marcos Discord Nitro y Temas Custom</p>
+            </div>
+
+            <!-- Auth Tabs -->
+            <div class="flex bg-slate-100 p-1 rounded-xl mb-6 text-center">
+                <button type="button" onclick="switchAuthTab('login')" id="authTabLogin" class="flex-1 py-1.5 text-[11px] font-semibold rounded-lg bg-white text-indigo-600 shadow-sm transition">
+                    Iniciar Sesión
+                </button>
+                <button type="button" onclick="switchAuthTab('register')" id="authTabRegister" class="flex-1 py-1.5 text-[11px] font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
+                    Cuenta Alumno
+                </button>
+                <button type="button" onclick="switchAuthTab('parent')" id="authTabParent" class="flex-1 py-1.5 text-[11px] font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">
+                    Control Parental
+                </button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Correo electrónico</label>
+                    <input type="email" id="loginEmail" required placeholder="tu.correo@escuela.edu" 
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Contraseña</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••" 
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                </div>
+                <button type="submit" 
+                    class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-lg transition duration-200 text-sm">
+                    Entrar a mi Cuenta ➔
+                </button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="space-y-4 hidden max-h-[75vh] overflow-y-auto pr-1">
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Nombre completo *</label>
+                    <input type="text" id="regName" required placeholder="Ej. Sofía Martínez" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Nickname (Opcional)</label>
+                    <input type="text" id="regNickname" placeholder="Ej. SofiPro2026" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Género *</label>
+                    <select id="regGender" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs bg-white">
+                        <option value="" disabled selected>Selecciona tu género</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                        <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Fecha de nacimiento *</label>
+                    <input type="date" id="regDob" required 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Grado escolar *</label>
+                    <select id="regGrade" required 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs bg-white">
+                        <option value="" disabled selected>Selecciona tu grado</option>
+                        <option value="1° Grado">1° Grado</option>
+                        <option value="2° Grado">2° Grado</option>
+                        <option value="3° Grado">3° Grado</option>
+                        <option value="4° Grado">4° Grado</option>
+                        <option value="5° Grado">5° Grado</option>
+                        <option value="6° Grado">6° Grado</option>
+                        <option value="7° Grado">7° Grado (1° Básico)</option>
+                        <option value="8° Grado">8° Grado (2° Básico)</option>
+                        <option value="9° Grado">9° Grado (3° Básico)</option>
+                        <option value="10° Grado">10° Grado (1° Bachillerato)</option>
+                        <option value="11° Grado">11° Grado (2° Bachillerato)</option>
+                        <option value="12° Grado">12° Grado (3° Bachillerato)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Nombre de tu Institución *</label>
+                    <input type="text" id="regInstitution" required placeholder="Ej. Instituto Central Vicente Cáceres" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Correo electrónico único *</label>
+                    <input type="email" id="regEmail" required placeholder="tu.correo@escuela.edu" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Contraseña *</label>
+                    <input type="password" id="regPassword" required placeholder="••••••••" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Código de Tester (Opcional)</label>
+                    <input type="password" id="regTesterCode" placeholder="Código secreto para cuenta infinita" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs">
+                </div>
+                <button type="submit" 
+                    class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-lg transition duration-200 text-xs">
+                    Registrarme como Alumno 🚀
+                </button>
+            </form>
+
+            <!-- PARENT REGISTER FORM -->
+            <form id="registerParentForm" onsubmit="handleParentRegisterSubmit(event)" class="space-y-4 hidden max-h-[75vh] overflow-y-auto pr-1">
+                <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-purple-900 text-[11px]">
+                    👨‍👩‍👧‍👦 <b>Control Parental EdduGo:</b> Registra tu cuenta de padre/madre para supervisar el progreso, racha y desafíos de tus hijos.
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Nombre completo del Padre/Madre *</label>
+                    <input type="text" id="parentName" required placeholder="Ej. Carlos Martínez" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Nickname (Opcional)</label>
+                    <input type="text" id="parentNickname" placeholder="Ej. PapáCarlos" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Género *</label>
+                    <select id="parentGender" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs bg-white">
+                        <option value="" disabled selected>Selecciona tu género</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="Femenino">Femenino</option>
+                        <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+                    </select>
+                </div>
+
+                <!-- Children Names Container -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-medium text-slate-700">Nombres completos de tus Hijos *</label>
+                        <button type="button" onclick="addChildField()" class="px-2.5 py-1 bg-purple-100 hover:bg-purple-200 text-purple-700 rounded-lg text-[10px] font-bold transition">
+                            + Agregar Hijo
+                        </button>
+                    </div>
+                    <div id="parentChildrenNamesContainer" class="space-y-2">
+                        <input type="text" required placeholder="Nombre completo del hijo 1" 
+                            class="child-name-input w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs">
+                    </div>
+                </div>
+
+                <!-- Children Emails Container -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-medium text-slate-700">Correos Electrónicos de tus Hijos *</label>
+                        <button type="button" onclick="addChildEmailField()" class="px-2.5 py-1 bg-purple-100 hover:bg-purple-200 text-purple-700 rounded-lg text-[10px] font-bold transition">
+                            + Agregar Correo
+                        </button>
+                    </div>
+                    <div id="parentChildrenEmailsContainer" class="space-y-2">
+                        <input type="email" required placeholder="correo.hijo1@escuela.edu" 
+                            class="child-email-input w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Tu Correo Electrónico Propio *</label>
+                    <input type="email" id="parentEmail" required placeholder="padre@correo.com" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Contraseña de Padre *</label>
+                    <input type="password" id="parentPassword" required placeholder="••••••••" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs">
+                </div>
+                <button type="submit" 
+                    class="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-xl shadow-lg transition duration-200 text-xs">
+                    Registrar Cuenta de Padre 👨‍👩‍👧‍👦
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APP SCREEN WRAPPER -->
+    <div id="deviceWrapper" class="min-h-screen flex w-full transition-all duration-300">
+        <div id="appScreen" class="hidden min-h-screen flex w-full">
+            
+            <!-- SIDEBAR -->
+            <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col justify-between hidden md:flex border-r border-slate-800">
+                <div>
+                    <!-- Brand -->
+                    <div class="p-6 flex items-center space-x-3 border-b border-slate-800">
+                        <span class="text-2xl">🚀</span>
+                        <div>
+                            <h2 class="font-bold text-white text-base">EdduGo Lite</h2>
+                            <span class="text-xs text-indigo-400 font-medium" id="sidebarRoleBadge">Modo Estudiante RPG</span>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Links -->
+                    <nav class="p-4 space-y-1.5">
+                        <button type="button" onclick="switchView('inicio', this)" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium bg-indigo-600 text-white transition-all">
+                            <span>🏠</span>
+                            <span>Inicio</span>
+                        </button>
+                        <button type="button" onclick="switchView('materias', this)" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-800 text-slate-300 transition-all">
+                            <span>📚</span>
+                            <span>Materias y Tutores</span>
+                        </button>
+                        <button type="button" onclick="switchView('desafios', this)" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-800 text-slate-300 transition-all">
+                            <span>🎯</span>
+                            <span>Desafíos Diarios</span>
+                        </button>
+                        <button type="button" onclick="switchView('tienda', this)" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-800 text-slate-300 transition-all">
+                            <span>🛍️</span>
+                            <span>Tienda EdduGo</span>
+                        </button>
+                        <button type="button" onclick="switchView('pase', this)" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-800 text-slate-300 transition-all">
+                            <span>🎫</span>
+                            <span>Pase del Estudiante</span>
+                        </button>
+                        <button type="button" onclick="switchView('social', this)" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-800 text-slate-300 transition-all">
+                            <span>🌐</span>
+                            <span>Red Social</span>
+                        </button>
+                        
+                        <button type="button" onclick="switchView('examen', this)" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium hover:bg-slate-800 text-slate-300 transition-all">
+                            <span>🏆</span>
+                            <span>Exámenes y Trivia</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- User footer info & logout -->
+                <div class="p-4 border-t border-slate-800">
+                    <div class="flex items-center space-x-3 mb-3 px-2">
+                        <!-- Avatar with Nitro Frame -->
+                        <div id="userAvatarContainer" class="relative w-12 h-12 rounded-full bg-indigo-500 text-white flex items-center justify-center font-bold text-sm shadow-md overflow-hidden">
+                            <span id="userAvatar">EG</span>
+                            <img id="userAvatarImg" class="hidden absolute inset-0 w-full h-full object-cover" alt="Avatar">
+                        </div>
+                        <div class="overflow-hidden flex-1">
+                            <p id="sidebarName" class="text-xs font-semibold text-white truncate">Estudiante</p>
+                            <p id="sidebarRank" class="text-[11px] text-indigo-400 font-medium truncate">Novato Escolar</p>
+                        </div>
+                    </div>
+                    <label class="block w-full text-center py-1.5 mb-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-[11px] cursor-pointer transition">
+                        📷 Cambiar Foto
+                        <input type="file" accept="image/*" onchange="handleProfilePicUpload(event)" class="hidden">
+                    </label>
+                    <button type="button" onclick="logout()" class="w-full flex items-center justify-center space-x-2 px-3 py-2 rounded-lg bg-slate-800 hover:bg-red-600/20 hover:text-red-400 text-xs font-medium text-slate-400 transition-all">
+                        <span>🚪 Cerrar sesión</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT CONTAINER -->
+            <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+                
+                <!-- TOP BAR -->
+                <header class="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-6 sticky top-0 z-10 transition-colors duration-200" id="topBar">
+                    <div class="flex items-center space-x-3">
+                        <button type="button" onclick="toggleMobileMenu()" class="md:hidden text-slate-600 focus:outline-none text-xl">
+                            ☰
+                        </button>
+                        <span id="currentViewTitle" class="font-semibold text-slate-800 text-base">Panel Principal</span>
+                    </div>
+
+                    <!-- RPG Stats & Device View Toggle -->
+                    <div class="flex items-center space-x-2.5">
+                        <button type="button" onclick="toggleDeviceMode()" id="deviceModeBtn" class="hidden md:inline-flex p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition" title="Cambiar Vista PC / Celular">
+                            📱 Modo Celular
+                        </button>
+                        <button type="button" onclick="toggleDarkMode()" id="darkModeBtn" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm transition" title="Cambiar Modo Oscuro">
+                            🌙
+                        </button>
+                        <div class="flex items-center space-x-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full shadow-sm">
+                            <span>🪙</span>
+                            <span class="font-bold text-amber-700 text-xs" id="coinsCountHeader">50</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-full shadow-sm">
+                            <span>✨</span>
+                            <div class="text-xs">
+                                <span class="font-bold text-indigo-700" id="levelDisplay">Nivel 1</span>
+                                <span class="text-indigo-800 text-[11px]" id="xpDisplay">(0/200 XP)</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- MOBILE NAV DRAWER -->
+                <div id="mobileMenu" class="md:hidden hidden bg-slate-900 text-slate-300 p-4 space-y-2 border-b border-slate-800 z-50">
+                    <button type="button" onclick="switchView('inicio', this); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium">🏠 Inicio</button>
+                    <button type="button" onclick="switchView('materias', this); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-800 text-sm font-medium">📚 Materias y Tutores</button>
+                    <button type="button" onclick="switchView('desafios', this); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-800 text-sm font-medium">🎯 Desafíos Diarios</button>
+                    <button type="button" onclick="switchView('tienda', this); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-800 text-sm font-medium">🛍️ Tienda EdduGo</button>
+                    <button type="button" onclick="switchView('pase', this); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-800 text-sm font-medium">🎫 Pase del Estudiante</button>
+                    <button type="button" onclick="switchView('social', this); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-800 text-sm font-medium">🌐 Red Social</button>
+                    <button type="button" onclick="switchView('examen', this); toggleMobileMenu();" class="w-full text-left px-4 py-2 rounded-lg hover:bg-slate-800 text-sm font-medium">🏆 Exámenes y Trivia</button>
+                    <div class="pt-2 border-t border-slate-800">
+                        <button type="button" onclick="logout(); toggleMobileMenu();" class="w-full flex items-center justify-center space-x-2 px-4 py-2 rounded-lg bg-red-600/20 text-red-400 text-sm font-medium">
+                            <span>🚪 Cerrar sesión</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VIEW CONTAINER -->
+                <main class="flex-1 p-6 overflow-y-auto flex flex-col pb-24" id="mainContentArea">
+                    
+                    <!-- VIEW 1: INICIO -->
+                    <div id="view-inicio" class="space-y-6">
+                        <div class="bg-gradient-to-r from-indigo-600 to-blue-600 rounded-2xl p-6 md:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-center">
+                            <div class="space-y-2 mb-4 md:mb-0">
+                                <span class="bg-indigo-500/50 text-indigo-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">EdduGo Lite v9.4 (ApplyUiMaterial Hoisting Fix)</span>
+                                <h2 class="text-2xl md:text-3xl font-bold" id="welcomeHeading">¡Hola de nuevo!</h2>
+                                <p class="text-indigo-100 text-sm max-w-xl">El error `applyUiMaterial is not defined` ha sido solucionado. Todos los temas y funciones operan con normalidad.</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 text-center min-w-[160px]">
+                                <p class="text-xs text-indigo-200">Próxima Rotación IA</p>
+                                <p id="timerCountdown" class="text-base font-bold font-mono">05:59:24</p>
+                                <span class="text-xs bg-emerald-500 text-white px-2 py-0.5 rounded-full inline-block mt-1">🟢 Activo</span>
+                            </div>
+                        </div>
+
+                        <!-- Daily Challenges Section -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-lg flex items-center space-x-2">
+                                        <span>🎯</span>
+                                        <span>Desafíos Diarios de Materias (+50 XP, +20 🪙)</span>
+                                    </h3>
+                                    <p class="text-xs text-slate-500">Rotan cada 6 horas. Resuélvelos con el método socrático de tus tutores.</p>
+                                </div>
+                                <button type="button" onclick="switchView('desafios', document.querySelector('button[onclick*=\'desafios\']'))" class="text-xs font-semibold text-indigo-600 hover:underline">
+                                    Ver todos ➔
+                                </button>
+                            </div>
+
+                            <div id="dashboardChallengesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <!-- Injected dynamically via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VIEW 2: MATERIAS & TUTORS HUB -->
+                    <div id="view-materias" class="hidden h-full flex-1 flex flex-col space-y-6">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-center gap-4">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-900">Centro de Materias y Tutores IA</h2>
+                                <p class="text-xs text-slate-500 mt-0.5">Selecciona una materia para chatear con su tutor, subir fotos de tu cuaderno, o crear simulacros.</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <input type="password" id="globalApiKey" placeholder="API Key (OpenRouter/OpenAI)" 
+                                    class="px-3 py-2 border border-slate-200 rounded-xl text-xs w-44 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <input type="text" id="globalCustomUrl" placeholder="Custom URL (Opcional)" 
+                                    class="px-3 py-2 border border-slate-200 rounded-xl text-xs w-40 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <button type="button" onclick="saveGlobalApiKey()" class="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-medium transition" title="Guardar">
+                                    💾
+                                </button>
+                                <button type="button" onclick="clearApiKey()" class="p-2 bg-red-100 hover:bg-red-200 text-red-600 rounded-xl text-xs transition" title="Eliminar API Key">
+                                    🗑️
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="subjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Injected dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- VIEW 3: DESAFÍOS DIARIOS -->
+                    <div id="view-desafios" class="hidden h-full flex-1 flex flex-col space-y-6">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex items-center justify-between">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-900">🎯 Misión de Desafíos Diarios</h2>
+                                <p class="text-xs text-slate-500 mt-0.5">Completa estos retos académicos para ganar XP y Monedas. Se actualizan automáticamente cada 6 horas.</p>
+                            </div>
+                            <button type="button" onclick="refreshChallengesWithAI()" class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-xl text-xs font-semibold transition border border-indigo-200">
+                                🤖 Regenerar con IA
+                            </button>
+                        </div>
+
+                        <div id="fullChallengesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Injected dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- VIEW 4: TIENDA EDDUGO -->
+                    <div id="view-tienda" class="hidden h-full flex-1 flex flex-col space-y-6">
+                        <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl p-6 md:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-center">
+                            <div class="space-y-2 mb-4 md:mb-0">
+                                <span class="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">Tienda Oficial EdduGo</span>
+                                <h2 class="text-2xl md:text-3xl font-bold">Gasta tus Monedas 🪙</h2>
+                                <p class="text-amber-100 text-sm max-w-xl">Desbloquea marcos de perfil estilo Discord Nitro, temas personalizados de 2 colores y fondos custom.</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 text-center min-w-[160px]">
+                                <p class="text-xs text-amber-200">Tus Monedas</p>
+                                <p id="shopCoinsDisplay" class="text-2xl font-bold font-mono">50 🪙</p>
+                            </div>
+                        </div>
+
+                        <!-- Shop Categories -->
+                        <div class="space-y-6">
+                            
+                            <!-- Default Theme Reset -->
+                            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex items-center justify-between">
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-base">✨ Tema Clásico (Default)</h3>
+                                    <p class="text-xs text-slate-500">Regresa al diseño limpio y estándar de EdduGo Lite sin costo.</p>
+                                </div>
+                                <button type="button" onclick="buyUiMaterial('default')" class="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold transition">
+                                    Aplicar Tema Default
+                                </button>
+                            </div>
+
+                            <!-- Category 1: Custom 2-Color Gradient Theme Generator -->
+                            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+                                <h3 class="font-bold text-slate-900 text-base flex items-center space-x-2">
+                                    <span>🎨</span>
+                                    <span>Creador de Tema Custom (Elige 2 Colores)</span>
+                                </h3>
+                                <p class="text-xs text-slate-500">Selecciona dos colores en las ruedas para generar tu propio degradado exclusivo para la interfaz de la app (Costo: 200 🪙).</p>
+                                <div class="flex flex-wrap items-center gap-4 pt-2">
+                                    <div class="flex items-center space-x-2">
+                                        <label class="text-xs font-semibold">Color 1:</label>
+                                        <input type="color" id="customColor1" value="#6366f1" class="w-10 h-10 rounded-lg cursor-pointer border-0">
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <label class="text-xs font-semibold">Color 2:</label>
+                                        <input type="color" id="customColor2" value="#a855f7" class="w-10 h-10 rounded-lg cursor-pointer border-0">
+                                    </div>
+                                    <button type="button" onclick="applyCustomTwoColorTheme()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition shadow-sm">
+                                        Crear y Aplicar Tema Custom (200 🪙)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Category 2: 8 Discord Nitro-Style Profile Frames -->
+                            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+                                <h3 class="font-bold text-slate-900 text-base flex items-center space-x-2">
+                                    <span>🖼️</span>
+                                    <span>Marcos de Perfil Exclusivos (Estilo Discord Nitro)</span>
+                                </h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="framesShopGrid">
+                                    <!-- Injected via JS -->
+                                </div>
+                            </div>
+
+                            <!-- Category 3: UI Themes -->
+                            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+                                <h3 class="font-bold text-slate-900 text-base flex items-center space-x-2">
+                                    <span>✨</span>
+                                    <span>Temas de Interfaz (UI)</span>
+                                </h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-slate-50">
+                                        <div>
+                                            <span class="text-xl">💧</span>
+                                            <h4 class="font-bold text-slate-800 text-sm mt-1">Apple Liquid Glass</h4>
+                                            <p class="text-xs text-slate-500">Cristal esmerilado translúcido con desenfoque real.</p>
+                                        </div>
+                                        <button type="button" onclick="buyUiMaterial('liquid')" id="btn-buy-liquid" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">
+                                            Desbloquear (100 🪙)
+                                        </button>
+                                    </div>
+                                    <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-slate-50">
+                                        <div>
+                                            <span class="text-xl">🌅</span>
+                                            <h4 class="font-bold text-slate-800 text-sm mt-1">Sunset Synthwave</h4>
+                                            <p class="text-xs text-slate-500">Estilo retro ochentero con tonos púrpuras y neón rosa.</p>
+                                        </div>
+                                        <button type="button" onclick="buyUiMaterial('sunset')" id="btn-buy-sunset" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">
+                                            Desbloquear (130 🪙)
+                                        </button>
+                                    </div>
+                                    <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-slate-50">
+                                        <div>
+                                            <span class="text-xl">🧙‍♂️</span>
+                                            <h4 class="font-bold text-slate-800 text-sm mt-1">Magical Wizard</h4>
+                                            <p class="text-xs text-slate-500">Tema mágico místico con acentos dorados y azul profundo.</p>
+                                        </div>
+                                        <button type="button" onclick="buyUiMaterial('wizard')" id="btn-buy-wizard" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">
+                                            Desbloquear (140 🪙)
+                                        </button>
+                                    </div>
+                                    <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-slate-50">
+                                        <div>
+                                            <span class="text-xl">🌌</span>
+                                            <h4 class="font-bold text-slate-800 text-sm mt-1">Space Galaxy</h4>
+                                            <p class="text-xs text-slate-500">Nebulosa espacial estrellada con cristal translúcido.</p>
+                                        </div>
+                                        <button type="button" onclick="buyUiMaterial('galaxy')" id="btn-buy-galaxy" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">
+                                            Desbloquear (150 🪙)
+                                        </button>
+                                    </div>
+                                    <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-slate-50">
+                                        <div>
+                                            <span class="text-xl">🍏</span>
+                                            <h4 class="font-bold text-slate-800 text-sm mt-1">Chalkboard</h4>
+                                            <p class="text-xs text-slate-500">Pizarra de salón de clases verde con marco de madera.</p>
+                                        </div>
+                                        <button type="button" onclick="buyUiMaterial('chalkboard')" id="btn-buy-chalkboard" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">
+                                            Desbloquear (110 🪙)
+                                        </button>
+                                    </div>
+                                    <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-slate-50">
+                                        <div>
+                                            <span class="text-xl">🖤</span>
+                                            <h4 class="font-bold text-slate-800 text-sm mt-1">OLED Midnight</h4>
+                                            <p class="text-xs text-slate-500">Negro puro absoluto optimizado para pantallas OLED.</p>
+                                        </div>
+                                        <button type="button" onclick="buyUiMaterial('oled')" id="btn-buy-oled" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">
+                                            Desbloquear (100 🪙)
+                                        </button>
+                                    </div>
+                                    <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-slate-50">
+                                        <div>
+                                            <span class="text-xl">🍥</span>
+                                            <h4 class="font-bold text-slate-800 text-sm mt-1">Anime Manga Sketch</h4>
+                                            <p class="text-xs text-slate-500">Estilo manga en blanco y negro con trazos gruesos.</p>
+                                        </div>
+                                        <button type="button" onclick="buyUiMaterial('anime')" id="btn-buy-anime" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">
+                                            Desbloquear (130 🪙)
+                                        </button>
+                                    </div>
+                                    <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-slate-50">
+                                        <div>
+                                            <span class="text-xl">👾</span>
+                                            <h4 class="font-bold text-slate-800 text-sm mt-1">Pixelart Retro</h4>
+                                            <p class="text-xs text-slate-500">Estilo videojuego retro de 8 bits con paleta colorida.</p>
+                                        </div>
+                                        <button type="button" onclick="buyUiMaterial('pixel')" id="btn-buy-pixel" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">
+                                            Desbloquear (160 🪙)
+                                        </button>
+                                    </div>
+                                    <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-slate-50">
+                                        <div>
+                                            <span class="text-xl">🟧</span>
+                                            <h4 class="font-bold text-slate-800 text-sm mt-1">Hub Style (Negro/Naranja)</h4>
+                                            <p class="text-xs text-slate-500">Estilo oscuro elegante con acentos en naranja vibrante.</p>
+                                        </div>
+                                        <button type="button" onclick="buyUiMaterial('hub')" id="btn-buy-hub" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">
+                                            Desbloquear (150 🪙)
+                                        </button>
+                                    </div>
+                                    <div class="border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-slate-50">
+                                        <div>
+                                            <span class="text-xl">🌈</span>
+                                            <h4 class="font-bold text-slate-800 text-sm mt-1">Animated Rainbow</h4>
+                                            <p class="text-xs text-slate-500">Degradado animado con todos los colores del arcoíris.</p>
+                                        </div>
+                                        <button type="button" onclick="buyUiMaterial('rainbow')" id="btn-buy-rainbow" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">
+                                            Desbloquear (250 🪙)
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- VIEW 5: PASE -->
+                    <div id="view-pase" class="hidden h-full flex-1 flex flex-col space-y-6">
+                        <div class="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-2xl p-6 md:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-center">
+                            <div class="space-y-2 mb-4 md:mb-0">
+                                <span class="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">Temporada 1: Retorno a Clases</span>
+                                <h2 class="text-2xl md:text-3xl font-bold">Pase del Estudiante 🎫</h2>
+                                <p class="text-purple-100 text-sm max-w-xl">Sube de nivel acumulando XP en tus desafíos y materias para reclamar recompensas épicas en cada nivel.</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 text-center min-w-[160px]">
+                                <p class="text-xs text-purple-200">Tu Nivel Actual</p>
+                                <p id="passLevelDisplay" class="text-2xl font-bold">Nivel 1</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+                            <h3 class="font-bold text-slate-900 text-base">Niveles del Pase de Temporada</h3>
+                            <div id="seasonPassTiersContainer" class="space-y-3">
+                                <!-- Tiers injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VIEW 6: SUBJECT WORKSPACE -->
+                    <div id="view-subject-workspace" class="hidden h-full flex-1 flex flex-col space-y-6">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <button type="button" onclick="backToSubjects()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                                    ⬅️ Volver
+                                </button>
+                                <div class="flex items-center space-x-3">
+                                    <span id="wsSubjectEmoji" class="text-3xl p-2 bg-indigo-50 rounded-xl">📐</span>
+                                    <div>
+                                        <h3 id="wsSubjectTitle" class="font-bold text-slate-900 text-base">Matemáticas</h3>
+                                        <p id="wsTutorInfo" class="text-xs text-slate-500">Tutor: Maestro Pythagoras • Con memoria y voz</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-medium">⚡ Visión & TTS Activos</span>
+                            </div>
+                        </div>
+
+                        <!-- Active Challenge Banner -->
+                        <div id="activeChallengeBanner" class="hidden bg-gradient-to-r from-amber-500 to-orange-500 text-white p-4 rounded-2xl shadow-md flex flex-col md:flex-row justify-between items-center gap-3">
+                            <div class="space-y-1">
+                                <span class="bg-white/20 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">🎯 Desafío Activo</span>
+                                <p id="activeChallengeText" class="text-xs font-medium"></p>
+                            </div>
+                            <button type="button" onclick="markActiveChallengeCompleted()" class="px-5 py-2.5 bg-white text-orange-600 hover:bg-orange-50 rounded-xl text-xs font-bold transition shadow-sm whitespace-nowrap">
+                                ✅ ¡He resuelto el reto! (+50 XP, +20 🪙)
+                            </button>
+                        </div>
+
+                        <!-- Workspace Mega Tabs -->
+                        <div class="flex space-x-2 border-b border-slate-200 pb-2 overflow-x-auto">
+                            <button type="button" onclick="switchWsTab('chat')" id="wstab-chat" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition whitespace-nowrap">
+                                💬 Tutor en Vivo & TTS 🔊
+                            </button>
+                            <button type="button" onclick="switchWsTab('notes')" id="wstab-notes" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap">
+                                📸 Subir Foto de Cuaderno / Apuntes
+                            </button>
+                            <button type="button" onclick="switchWsTab('exams')" id="wstab-exams" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap">
+                                📝 Simulacros de Parcial & Guías
+                            </button>
+                            <button type="button" onclick="switchWsTab('flashcards')" id="wstab-flashcards" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap">
+                                🎴 Tarjetas de Estudio
+                            </button>
+                            <button type="button" onclick="switchWsTab('stamps')" id="wstab-stamps" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap">
+                                ⭐ Sellos y Revisados
+                            </button>
+                            <button type="button" onclick="switchWsTab('rubric')" id="wstab-rubric" class="px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap">
+                                📅 Rúbrica y Tareas
+                            </button>
+                        </div>
+
+                        <!-- TAB 1: CHAT WITH TUTOR + TTS -->
+                        <div id="wstabcontent-chat" class="flex-1 flex flex-col bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden min-h-[450px]">
+                            <div id="chatMessages" class="chat-container flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50 max-h-[500px]">
+                                <!-- Messages rendered here -->
+                            </div>
+                            <form id="chatForm" onsubmit="handleChatSubmit(event)" class="p-4 bg-white border-t border-slate-200 flex items-center space-x-3">
+                                <input type="text" id="chatInput" placeholder="Escribe tu duda o responde al tutor..." 
+                                    class="flex-1 px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm">
+                                <button type="submit" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm transition shadow-sm">
+                                    Enviar 🚀
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- TAB 2: APUNTES -->
+                        <div id="wstabcontent-notes" class="hidden flex-1 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+                            <div class="max-w-xl mx-auto space-y-4 text-center">
+                                <div class="w-16 h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">📸</div>
+                                <h3 class="text-xl font-bold text-slate-900">Alimentar IA con Fotos de tu Cuaderno</h3>
+                                <div class="space-y-4 text-left bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-2">Seleccionar foto de cuaderno o apuntes:</label>
+                                        <input type="file" id="notebookImageFile" accept="image/*" onchange="handleImageUpload(event)"
+                                            class="w-full text-xs text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                                    </div>
+                                    <div id="imagePreviewContainer" class="hidden space-y-2">
+                                        <p class="text-xs font-medium text-slate-600">Vista previa:</p>
+                                        <img id="notebookImagePreview" class="max-h-48 rounded-xl border border-slate-300 object-contain mx-auto shadow-sm" alt="Preview">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Notas adicionales:</label>
+                                        <textarea id="subjectNotesInput" rows="3" placeholder="Ej. El profe explicó..."
+                                            class="w-full p-3 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                                    </div>
+                                    <button type="button" onclick="saveNotebookVisionNotes()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl text-xs transition shadow-sm">
+                                        💾 Guardar y Enviar Foto al Tutor IA
+                                    </button>
+                                </div>
+                                <div id="notesStatus" class="text-xs text-emerald-600 font-medium"></div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: EXAMS -->
+                        <div id="wstabcontent-exams" class="hidden flex-1 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+                            <div class="max-w-xl mx-auto space-y-4 text-center">
+                                <div class="w-16 h-16 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">📝</div>
+                                <h3 class="text-xl font-bold text-slate-900">Simulacro de Parcial y Guías de Estudio</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                                    <button type="button" onclick="generateExamSimulation('parcial')" class="p-5 rounded-2xl border border-purple-200 bg-purple-50/50 text-left space-y-2 transition">
+                                        <span class="text-2xl">📋</span>
+                                        <h4 class="font-bold text-slate-900 text-sm">Simulacro de Parcial</h4>
+                                    </button>
+                                    <button type="button" onclick="generateExamSimulation('guia')" class="p-5 rounded-2xl border border-indigo-200 bg-indigo-50/50 text-left space-y-2 transition">
+                                        <span class="text-2xl">📖</span>
+                                        <h4 class="font-bold text-slate-900 text-sm">Guía de Estudio</h4>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 4: FLASHCARDS -->
+                        <div id="wstabcontent-flashcards" class="hidden flex-1 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col items-center justify-center space-y-6">
+                            <div class="text-center space-y-1">
+                                <h3 class="text-lg font-bold text-slate-900">🎴 Tarjetas de Estudio Interactivas</h3>
+                            </div>
+                            <div class="perspective w-full max-w-md h-64 cursor-pointer" onclick="flipFlashcard()">
+                                <div id="flashcardInner" class="relative w-full h-full duration-500 transform-style-3d shadow-lg rounded-2xl">
+                                    <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-indigo-600 to-blue-600 text-white rounded-2xl p-6 flex flex-col justify-between backface-hidden">
+                                        <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full w-max">Pregunta</span>
+                                        <div class="text-center"><p id="flashcardFrontText" class="text-base font-bold">Cargando...</p></div>
+                                        <span class="text-[11px] text-indigo-200 text-center">Haz clic para voltear 🔄</span>
+                                    </div>
+                                    <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-emerald-600 to-teal-600 text-white rounded-2xl p-6 flex flex-col justify-between backface-hidden rotate-y-180">
+                                        <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full w-max">Respuesta</span>
+                                        <div class="text-center"><p id="flashcardBackText" class="text-base font-bold">Cargando...</p></div>
+                                        <span class="text-[11px] text-emerald-200 text-center">Haz clic para voltear 🔄</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <button type="button" onclick="prevFlashcard()" class="px-4 py-2 bg-slate-100 rounded-xl text-xs font-semibold">⬅️ Anterior</button>
+                                <button type="button" onclick="nextFlashcard()" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-semibold">Siguiente ➔</button>
+                            </div>
+                        </div>
+
+                        <!-- TAB 5: STAMPS -->
+                        <div id="wstabcontent-stamps" class="hidden flex-1 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+                            <div class="max-w-md mx-auto text-center space-y-4">
+                                <div class="w-20 h-20 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center mx-auto text-4xl shadow-inner">⭐</div>
+                                <h3 class="text-xl font-bold text-slate-900">Control Diario de Sellos</h3>
+                                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 flex items-center justify-around">
+                                    <button type="button" onclick="adjustStamps(-1)" class="w-12 h-12 bg-red-100 text-red-600 rounded-full font-bold text-xl">-</button>
+                                    <div>
+                                        <p class="text-xs text-slate-400 uppercase">Total</p>
+                                        <p id="stampsCountDisplay" class="text-4xl font-extrabold text-indigo-600">0</p>
+                                    </div>
+                                    <button type="button" onclick="adjustStamps(1)" class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full font-bold text-xl">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 6: RUBRIC -->
+                        <div id="wstabcontent-rubric" class="hidden flex-1 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+                            <div class="space-y-4">
+                                <h3 class="text-lg font-bold text-slate-900">Analizador de Rúbricas</h3>
+                                <textarea id="rubricInput" rows="4" placeholder="Pega aquí la rúbrica..." class="w-full p-4 rounded-xl border border-slate-200 text-xs"></textarea>
+                                <button type="button" onclick="addManualTask()" class="px-6 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-semibold">➕ Añadir Tarea</button>
+                                <div id="tasksListContainer" class="space-y-2 pt-2"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    
+                    <!-- VIEW: PARENT DASHBOARD -->
+                    <div id="view-parent-dashboard" class="hidden h-full flex-1 flex flex-col space-y-6 overflow-y-auto">
+                        <div class="bg-gradient-to-r from-purple-600 to-indigo-700 rounded-2xl p-6 md:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-center">
+                            <div class="space-y-2 mb-4 md:mb-0">
+                                <span class="bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">Panel de Control Parental</span>
+                                <h2 id="parentWelcomeTitle" class="text-2xl md:text-3xl font-bold">Bienvenido, Padre/Madre 👨‍👩‍👧‍👦</h2>
+                                <p class="text-purple-100 text-sm max-w-xl">Supervisa el tiempo de estudio, racha, desafíos diarios y materias revisadas de tus hijos en EdduGo Lite.</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/20 text-center min-w-[160px]">
+                                <p class="text-xs text-purple-200">Hijos Vinculados</p>
+                                <p id="parentChildrenCount" class="text-2xl font-bold">0</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+                            <h3 class="font-bold text-slate-900 text-lg flex items-center space-x-2">
+                                <span>📊</span>
+                                <span>Progreso Académico y Estadísticas de tus Hijos</span>
+                            </h3>
+                            <div id="parentChildrenStatsContainer" class="space-y-4">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VIEW 7: RED SOCIAL -->
+                    <div id="view-social" class="hidden h-full flex-1 flex items-center justify-center p-6">
+                        <div class="bg-white border border-slate-200 rounded-3xl p-8 max-w-lg w-full text-center shadow-lg space-y-4">
+                            <div class="w-20 h-20 bg-pink-50 text-pink-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">🌐</div>
+                            <h2 class="text-2xl font-bold text-slate-900">Red Social</h2>
+                            <span class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Próximamente</span>
+                            <button type="button" onclick="switchView('inicio', document.querySelector('button[onclick*=\'inicio\']'))" class="px-6 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold">Volver</button>
+                        </div>
+                    </div>
+
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT v9.1 HOISTING ENGINE -->
+    <script>
+        // HOIST switchAuthTab TO ABSOLUTE TOP (FOOLPROOF DUAL CONTROL)
+        function switchAuthTab(tab) {
+            const btnLogin = document.getElementById('authTabLogin');
+            const btnReg = document.getElementById('authTabRegister');
+            const btnParent = document.getElementById('authTabParent');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const registerParentForm = document.getElementById('registerParentForm');
+
+            if(btnLogin) {
+                btnLogin.className = 'flex-1 py-1.5 text-[11px] font-semibold rounded-lg transition ' + (tab === 'login' ? 'bg-white text-indigo-600 shadow-sm' : 'text-slate-600 hover:text-slate-900');
+            }
+            if(btnReg) {
+                btnReg.className = 'flex-1 py-1.5 text-[11px] font-semibold rounded-lg transition ' + (tab === 'register' ? 'bg-white text-emerald-600 shadow-sm' : 'text-slate-600 hover:text-slate-900');
+            }
+            if(btnParent) {
+                btnParent.className = 'flex-1 py-1.5 text-[11px] font-semibold rounded-lg transition ' + (tab === 'parent' ? 'bg-white text-purple-600 shadow-sm' : 'text-slate-600 hover:text-slate-900');
+            }
+
+            if(loginForm) {
+                loginForm.classList.toggle('hidden', tab !== 'login');
+                loginForm.style.display = (tab === 'login') ? 'block' : 'none';
+            }
+            if(registerForm) {
+                registerForm.classList.toggle('hidden', tab !== 'register');
+                registerForm.style.display = (tab === 'register') ? 'block' : 'none';
+            }
+            if(registerParentForm) {
+                registerParentForm.classList.toggle('hidden', tab !== 'parent');
+                registerParentForm.style.display = (tab === 'parent') ? 'block' : 'none';
+            }
+        }
+
+        // BULLETPROOF EVENT LISTENERS FOR AUTH TABS
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabLogin = document.getElementById('authTabLogin');
+            const tabRegister = document.getElementById('authTabRegister');
+            const tabParent = document.getElementById('authTabParent');
+
+            if(tabLogin) {
+                tabLogin.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchAuthTab('login');
+                });
+            }
+            if(tabRegister) {
+                tabRegister.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchAuthTab('register');
+                });
+            }
+            if(tabParent) {
+                tabParent.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchAuthTab('parent');
+                });
+            }
+        });
+
+
+
+        // SUPABASE GLOBAL CLOUD CONNECTION (BULLETPROOF LAZY INIT)
+        let supabase = null;
+        try {
+            if (window.supabase && typeof window.supabase.createClient === 'function') {
+                supabase = window.supabase.createClient('https://uyezkbehuqtvbdujpyvm.supabase.co', 'sb_publishable_AHnUBXSjAU0Hy_hQVIeV3A_Z-5bE0OA');
+            }
+        } catch(e) {
+            console.warn("Supabase init deferred:", e);
+        }
+        window.addEventListener('load', () => {
+            if (!supabase && window.supabase && typeof window.supabase.createClient === 'function') {
+                try {
+                    supabase = window.supabase.createClient('https://uyezkbehuqtvbdujpyvm.supabase.co', 'sb_publishable_AHnUBXSjAU0Hy_hQVIeV3A_Z-5bE0OA');
+                } catch(err) {
+                    console.error("Supabase load event init error:", err);
+                }
+            }
+        });
+
+        // SECURITY UPDATE: WIPE OLD ACCOUNTS AS REQUESTED
+        if(!localStorage.getItem('eddu_security_wiped_2026')) {
+            localStorage.removeItem('eddu_users_db');
+            localStorage.removeItem('eddu_current_user');
+            localStorage.setItem('eddu_security_wiped_2026', 'true');
+        }
+
+        // HOIST ALL CONSTANTS AND GLOBALS FIRST TO AVOID ANY REFERENCE ERROR
+        const authScreen = document.getElementById('authScreen');
+        const appScreen = document.getElementById('appScreen');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const deviceWrapper = document.getElementById('deviceWrapper');
+
+        const subjectsData = {
+            matematicas: { id: 'matematicas', name: 'Matemáticas', emoji: '📐', bg: 'bg-indigo-50 border-indigo-200 text-indigo-700', tutorName: 'Maestro Pythagoras', tutorSub: 'Especialista en Lógica y Aritmética', prompt: 'Eres Maestro Pythagoras, tutor experto en Matemáticas. ¡IMPORTANTE!: NUNCA des la respuesta directa a los desafíos. Actúa siempre mediante el MÉTODO SOCRÁTICO.', welcome: '¡Hola! Soy el Maestro Pythagoras. ¿Qué problema resolveremos hoy?' },
+            espanol: { id: 'espanol', name: 'Español', emoji: '📚', bg: 'bg-purple-50 border-purple-200 text-purple-700', tutorName: 'Profe Sofía', tutorSub: 'Especialista en Literatura y Redacción', prompt: 'Eres Profe Sofía, tutora experta en Lengua y Literatura. ¡IMPORTANTE!: NUNCA des la respuesta directa. Utiliza el MÉTODO SOCRÁTICO.', welcome: '¡Hola! Soy la Profe Sofía. ¿Qué texto o regla ortográfica revisaremos?' },
+            ingles: { id: 'ingles', name: 'Inglés', emoji: '🇬🇧', bg: 'bg-blue-50 border-blue-200 text-blue-700', tutorName: 'Teacher John', tutorSub: 'Especialista en Idioma Inglés', prompt: 'You are Teacher John, an expert English tutor. IMPORTANT: NEVER give direct answers. Use the SOCRATIC METHOD.', welcome: 'Hello! I am Teacher John. Ready to practice English?' },
+            ciencias: { id: 'ciencias', name: 'Ciencias Naturales', emoji: '🧬', bg: 'bg-emerald-50 border-emerald-200 text-emerald-700', tutorName: 'Dra. Flora', tutorSub: 'Especilista en Biología, Física y Química', prompt: 'Eres Dra. Flora, tutora experta en Ciencias Naturales. ¡IMPORTANTE!: NUNCA des la respuesta directa. Usa el MÉTODO SOCRÁTICO.', welcome: '¡Hola! Soy la Dra. Flora. ¿Qué misterio de la ciencia descubriremos?' },
+            sociales: { id: 'sociales', name: 'Estudios Sociales', emoji: '🌍', bg: 'bg-amber-50 border-amber-200 text-amber-700', tutorName: 'Lic. Morales', tutorSub: 'Especialista en Historia y Geografía', prompt: 'Eres Lic. Morales, tutor experto en Estudios Sociales. ¡IMPORTANTE!: NUNCA des respuestas directas. Guía con preguntas socráticas.', welcome: '¡Hola! Soy el Lic. Morales. ¿A qué época viajaremos hoy?' },
+            civica: { id: 'civica', name: 'Cívica', emoji: '⚖️', bg: 'bg-rose-50 border-rose-200 text-rose-700', tutorName: 'Magistrada Elena', tutorSub: 'Especialista en Educación Cívica y Valores', prompt: 'Eres Magistrada Elena, tutora experta en Educación Cívica. ¡IMPORTANTE!: NUNCA des la respuesta directa. Guía mediante reflexión.', welcome: '¡Hola! Soy la Magistrada Elena. ¿Qué normas o deberes analizaremos?' }
+        };
+
+        const nitroFrames = [
+            { id: 'cyber', name: 'Cyber Neon', class: 'frame-cyber', cost: 80, desc: 'Borde brillante cian tecnológico.' },
+            { id: 'gold', name: 'Corona Real', class: 'frame-gold', cost: 120, desc: 'Borde dorado brillante con destellos.' },
+            { id: 'galaxy', name: 'Nebulosa Cósmica', class: 'frame-galaxy', cost: 100, desc: 'Borde cósmico púrpura espacial.' },
+            { id: 'fire', name: 'Fuego Ardiente', class: 'frame-fire', cost: 90, desc: 'Borde degradado naranja y rojo fuego.' },
+            { id: 'matrix', name: 'Código Matrix', class: 'frame-matrix', cost: 110, desc: 'Borde verde hacker cibernético.' },
+            { id: 'rainbow', name: 'Prisma Arcoíris', class: 'frame-rainbow', cost: 150, desc: 'Borde animado con todos los colores.' },
+            { id: 'diamond', name: 'Cristal Diamante', class: 'frame-diamond', cost: 130, desc: 'Borde azul cristalino helado.' },
+            { id: 'sakura', name: 'Cerezo Sakura', class: 'frame-sakura', cost: 85, desc: 'Borde floral rosado suave.' }
+        ];
+
+        const seasonPassTiers = [
+            { level: 1, reward: '+50 Monedas 🪙', xpReq: 0 },
+            { level: 2, reward: 'Tema Apple Liquid Glass 💧', xpReq: 200 },
+            { level: 3, reward: '+100 Monedas 🪙', xpReq: 400 },
+            { level: 4, reward: 'Título Especial: Sabio de la Clase 🟣', xpReq: 600 },
+            { level: 5, reward: 'Acceso Anticipado a Red Social 🌐', xpReq: 1000 }
+        ];
+
+        let currentSubjectId = 'matematicas';
+        let globalApiKey = localStorage.getItem('eddu_global_api_key') || '';
+        let globalCustomUrl = localStorage.getItem('eddu_global_custom_url') || '';
+        let activeChallengeData = null;
+        let currentUserEmail = localStorage.getItem('eddu_current_user') || '';
+        let currentParentEmail = localStorage.getItem('eddu_current_parent') || '';
+        let isPhoneMode = false;
+        let currentFlashcardIndex = 0;
+
+        const subjectFlashcards = {
+            matematicas: [
+                { q: '¿Qué es el Teorema de Pitágoras?', a: 'En todo triángulo rectángulo, a² + b² = c².' },
+                { q: '¿Área del rectángulo?', a: 'Base por altura (b × h).' }
+            ],
+            espanol: [
+                { q: '¿Qué es una palabra aguda?', a: 'Su sílaba tónica es la última.' },
+                { q: 'Diferencia entre "ahí", "hay", "¡ay!"?', a: '"Ahí" lugar, "hay" haber, "¡ay!" exclamación.' }
+            ],
+            ingles: [
+                { q: 'Buenos días en inglés', a: 'Good morning.' },
+                { q: 'Past tense of "go"', a: 'Went.' }
+            ],
+            ciencias: [
+                { q: '¿Qué es la fotosíntesis?', a: 'Plantas convierten luz, agua y CO2 en glucosa y oxígeno.' },
+                { q: 'Unidad básica de la vida', a: 'La célula.' }
+            ],
+            sociales: [
+                { q: 'Independencia de Centroamérica', a: '15 de septiembre de 1821.' },
+                { q: '4 océanos principales', a: 'Pacífico, Atlántico, Índico y Ártico.' }
+            ],
+            civica: [
+                { q: '¿Qué es la democracia?', a: 'Poder ejercido por el pueblo mediante participación.' },
+                { q: 'Deber ciudadano fundamental', a: 'Cumplir con las leyes.' }
+            ]
+        };
+
+        let subjectChatHistories = {};
+        let subjectStamps = {};
+        let subjectTasks = {};
+        let notebookImageBase64 = {};
+        let currentUserData = {};
+
+        // --- CORE HELPER FUNCTIONS DECLARED BEFORE DOMCONTENTLOADED ---
+        function calculateRpgStats(xp) {
+            const level = Math.floor(xp / 200) + 1;
+            const xpIntoLevel = xp % 200;
+            const xpNeededForLevel = 200;
+
+            let rankName = 'Novato Escolar 🟢';
+            if (level >= 2 && level < 4) rankName = 'Explorador Académico 🔵';
+            else if (level >= 4 && level < 7) rankName = 'Sabio de la Clase 🟣';
+            else if (level >= 7) rankName = 'Maestro Supremo 👑';
+
+            return { level, xpIntoLevel, xpNeededForLevel, rankName };
+        }
+
+        function applyUiMaterial(materialType) {
+            const body = document.body;
+            body.classList.remove('theme-liquid', 'theme-sunset', 'theme-wizard', 'theme-galaxy', 'theme-chalkboard', 'theme-oled', 'theme-anime', 'theme-pixel', 'theme-cyberpunk', 'theme-retro', 'theme-hub', 'theme-rainbow');
+            if(materialType === 'liquid') body.classList.add('theme-liquid');
+            if(materialType === 'sunset') body.classList.add('theme-sunset');
+            if(materialType === 'wizard') body.classList.add('theme-wizard');
+            if(materialType === 'galaxy') body.classList.add('theme-galaxy');
+            if(materialType === 'chalkboard') body.classList.add('theme-chalkboard');
+            if(materialType === 'oled') body.classList.add('theme-oled');
+            if(materialType === 'anime') body.classList.add('theme-anime');
+            if(materialType === 'pixel') body.classList.add('theme-pixel');
+            if(materialType === 'hub') body.classList.add('theme-hub');
+            if(materialType === 'rainbow') body.classList.add('theme-rainbow');
+        }
+
+        function applyCustomBackground(url) {
+            const root = document.body;
+            root.style.backgroundImage = `url('${url}')`;
+            root.style.backgroundSize = 'cover';
+            root.style.backgroundPosition = 'center';
+            root.style.backgroundAttachment = 'fixed';
+        }
+
+        function updateUserAvatarDisplay() {
+            const avatarSpan = document.getElementById('userAvatar');
+            const avatarImg = document.getElementById('userAvatarImg');
+            const container = document.getElementById('userAvatarContainer');
+
+            if(avatarSpan && currentUserData.name) {
+                avatarSpan.textContent = currentUserData.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+            }
+
+            if(currentUserData.avatarUrl && avatarImg && avatarSpan) {
+                avatarSpan.classList.add('hidden');
+                avatarImg.src = currentUserData.avatarUrl;
+                avatarImg.classList.remove('hidden');
+            }
+
+            if(container) {
+                container.className = 'relative w-12 h-12 rounded-full bg-indigo-500 text-white flex items-center justify-center font-bold text-sm shadow-md overflow-hidden border-2';
+                if(currentUserData.equippedFrame) {
+                    const frameObj = nitroFrames.find(f => f.id === currentUserData.equippedFrame);
+                    if(frameObj) {
+                        container.classList.add(frameObj.class);
+                    }
+                } else {
+                    container.classList.add('border-indigo-400');
+                }
+            }
+        }
+
+        function renderFramesShop() {
+            const grid = document.getElementById('framesShopGrid');
+            if(!grid) return;
+            grid.innerHTML = '';
+
+            const unlockedFrames = currentUserData.unlockedFrames || [];
+
+            nitroFrames.forEach(frame => {
+                const isUnlocked = unlockedFrames.includes(frame.id) || currentUserData.isTester;
+                const isEquipped = currentUserData.equippedFrame === frame.id;
+
+                const card = document.createElement('div');
+                card.className = 'border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3 bg-slate-50';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center space-x-3 mb-2">
+                            <div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs ${frame.class}">
+                                👤
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">${frame.name}</h4>
+                                <span class="text-[10px] text-amber-600 font-semibold">${frame.cost} 🪙</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500">${frame.desc}</p>
+                    </div>
+                    <div>
+                        ${isEquipped ? 
+                            `<button type="button" class="w-full py-2 bg-slate-800 text-white rounded-lg text-xs font-semibold" disabled>Equipado 👑</button>` :
+                            isUnlocked ? 
+                                `<button type="button" onclick="equipFrame('${frame.id}')" class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold transition">Equipar</button>` :
+                                `<button type="button" onclick="buyFrame('${frame.id}', ${frame.cost})" class="w-full py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg text-xs font-semibold transition">Comprar (${frame.cost} 🪙)</button>`
+                        }
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderSeasonPass() {
+            const container = document.getElementById('seasonPassTiersContainer');
+            if(!container) return;
+            container.innerHTML = '';
+
+            const currentLevel = calculateRpgStats(window.userXP || 0).level;
+            const passDisplay = document.getElementById('passLevelDisplay');
+            if(passDisplay) passDisplay.textContent = `Nivel ${currentLevel}`;
+
+            seasonPassTiers.forEach(tier => {
+                const unlocked = currentLevel >= tier.level;
+                const div = document.createElement('div');
+                div.className = `p-4 rounded-xl border flex items-center justify-between text-xs ${unlocked ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-slate-50 border-slate-200 text-slate-500'}`;
+                div.innerHTML = `
+                    <div class="space-y-0.5">
+                        <span class="font-bold text-indigo-600">Nivel ${tier.level} (Requiere ${tier.xpReq} XP)</span>
+                        <p class="font-semibold">${tier.reward}</p>
+                    </div>
+                    <div>
+                        ${unlocked ? '<span class="px-3 py-1 bg-emerald-600 text-white rounded-full text-[10px] font-bold">¡Desbloqueado! 🎉</span>' : '<span class="px-3 py-1 bg-slate-200 text-slate-600 rounded-full text-[10px] font-semibold">Bloqueado 🔒</span>'}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateRpgDisplay() {
+            const stats = calculateRpgStats(window.userXP || 0);
+            
+            const levelEl = document.getElementById('levelDisplay');
+            const xpEl = document.getElementById('xpDisplay');
+            const coinsEl = document.getElementById('coinsCountHeader');
+            const rankEl = document.getElementById('sidebarRank');
+            const shopCoins = document.getElementById('shopCoinsDisplay');
+
+            if(levelEl) levelEl.textContent = `Nivel ${stats.level}`;
+            if(xpEl) xpEl.textContent = `(${stats.xpIntoLevel}/${stats.xpNeededForLevel} XP)`;
+            if(coinsEl) coinsEl.textContent = window.userCoins || 50;
+            if(shopCoins) shopCoins.textContent = `${window.userCoins || 50} 🪙`;
+            if(rankEl) rankEl.textContent = stats.rankName;
+
+            const unlocked = currentUserData.unlockedMaterials || [];
+            ['hub', 'liquid', 'sunset', 'wizard', 'galaxy', 'chalkboard', 'oled', 'anime', 'pixel', 'cyberpunk', 'retro', 'rainbow'].forEach(m => {
+                const btn = document.getElementById(`btn-buy-${m}`);
+                if(btn && (unlocked.includes(m) || currentUserData.isTester)) {
+                    btn.textContent = '✅ Aplicar Tema';
+                    btn.className = 'w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold transition';
+                }
+            });
+
+            renderSeasonPass();
+            renderFramesShop();
+            saveUserData();
+        }
+
+        
+        // SUPABASE CLOUD SYNC HELPERS
+        async function cloudSaveUser(userData) {
+            if(!supabase) return;
+            try {
+                await supabase.from('users').upsert({
+                    email: userData.email,
+                    name: userData.name,
+                    nickname: userData.nickname || '',
+                    gender: userData.gender || '',
+                    dob: userData.dob || '',
+                    grade: userData.grade || '',
+                    institution: userData.institution || '',
+                    password: userData.passwordHash || '',
+                    password_salt: userData.passwordSalt || '',
+                    xp: userData.xp || 0,
+                    coins: userData.coins || 50,
+                    is_tester: userData.isTester || false,
+                    profile_data: {
+                        stamps: userData.stamps || {},
+                        tasks: userData.tasks || {},
+                        histories: userData.histories || {},
+                        notes: userData.notes || {},
+                        images: userData.images || {},
+                        unlockedMaterials: userData.unlockedMaterials || [],
+                        unlockedFrames: userData.unlockedFrames || [],
+                        equippedFrame: userData.equippedFrame || '',
+                        activeTheme: userData.activeTheme || '',
+                        customBgUrl: userData.customBgUrl || ''
+                    }
+                });
+            } catch(err) {
+                console.error("Cloud save user error:", err);
+            }
+        }
+
+        async function cloudSaveParent(parentData) {
+            if(!supabase) return;
+            try {
+                await supabase.from('parents').upsert({
+                    email: parentData.email,
+                    name: parentData.name,
+                    nickname: parentData.nickname || '',
+                    gender: parentData.gender || '',
+                    password: parentData.passwordHash || '',
+                    password_salt: parentData.passwordSalt || '',
+                    children_names: parentData.childrenNames || [],
+                    children_emails: parentData.childrenEmails || []
+                });
+            } catch(err) {
+                console.error("Cloud save parent error:", err);
+            }
+        }
+
+        async function cloudFetchUsers() {
+            if(!supabase) return null;
+            try {
+                const { data, error } = await supabase.from('users').select('*');
+                if(error) throw error;
+                if(data && data.length > 0) {
+                    let db = {};
+                    data.forEach(row => {
+                        db[row.email] = {
+                            name: row.name,
+                            nickname: row.nickname,
+                            gender: row.gender,
+                            dob: row.dob,
+                            grade: row.grade,
+                            institution: row.institution,
+                            passwordHash: row.password,
+                            passwordSalt: row.password_salt,
+                            xp: row.xp,
+                            coins: row.coins,
+                            isTester: row.is_tester,
+                            ...(row.profile_data || {})
+                        };
+                    });
+                    localStorage.setItem('eddu_users_db', JSON.stringify(db));
+                    return db;
+                }
+            } catch(err) {
+                console.error("Cloud fetch users error:", err);
+            }
+            return null;
+        }
+
+        async function cloudFetchParents() {
+            if(!supabase) return null;
+            try {
+                const { data, error } = await supabase.from('parents').select('*');
+                if(error) throw error;
+                if(data && data.length > 0) {
+                    let db = {};
+                    data.forEach(row => {
+                        db[row.email] = {
+                            name: row.name,
+                            nickname: row.nickname,
+                            gender: row.gender,
+                            passwordHash: row.password,
+                            passwordSalt: row.password_salt,
+                            childrenNames: row.children_names || [],
+                            childrenEmails: row.children_emails || []
+                        };
+                    });
+                    localStorage.setItem('eddu_parents_db', JSON.stringify(db));
+                    return db;
+                }
+            } catch(err) {
+                console.error("Cloud fetch parents error:", err);
+            }
+            return null;
+        }
+
+        // Chequeo en vivo contra Supabase (no solo localStorage) para detectar
+        // correos ya registrados desde OTRO dispositivo/navegador antes de crear duplicados.
+        async function emailExistsInCloud(table, email) {
+            if(!supabase) return false;
+            try {
+                const { data, error } = await supabase.from(table).select('email').eq('email', email).maybeSingle();
+                if(error) throw error;
+                return !!data;
+            } catch(err) {
+                console.warn(`Chequeo en la nube (${table}) falló, se usa solo caché local:`, err);
+                return false;
+            }
+        }
+
+        function saveUserData() {
+            if(!currentUserEmail) return;
+            let users = JSON.parse(localStorage.getItem('eddu_users_db') || '{}');
+            if(users[currentUserEmail]) {
+                users[currentUserEmail].xp = window.userXP;
+                users[currentUserEmail].coins = window.userCoins;
+                users[currentUserEmail].histories = subjectChatHistories;
+                users[currentUserEmail].stamps = subjectStamps;
+                users[currentUserEmail].tasks = subjectTasks;
+                users[currentUserEmail].images = notebookImageBase64;
+                users[currentUserEmail].unlockedMaterials = currentUserData.unlockedMaterials || [];
+                users[currentUserEmail].unlockedFrames = currentUserData.unlockedFrames || [];
+                users[currentUserEmail].equippedFrame = currentUserData.equippedFrame || '';
+                users[currentUserEmail].activeTheme = currentUserData.activeTheme || '';
+                users[currentUserEmail].customBgUrl = currentUserData.customBgUrl || '';
+                users[currentUserEmail].avatarUrl = currentUserData.avatarUrl || '';
+                localStorage.setItem('eddu_users_db', JSON.stringify(users));
+                cloudSaveUser(users[currentUserEmail]);
+            }
+        }
+
+        function initUserSession(user) {
+            currentUserData = user;
+            window.userXP = user.xp || 0;
+            window.userCoins = user.coins || 50;
+
+            Object.keys(subjectsData).forEach(id => {
+                subjectChatHistories[id] = user.histories[id] || [{ role: 'assistant', content: subjectsData[id].welcome }];
+                subjectStamps[id] = (user.stamps && user.stamps[id]) ? user.stamps[id] : 0;
+                subjectTasks[id] = (user.tasks && user.tasks[id]) ? user.tasks[id] : [{ title: 'Revisión de cuaderno', dueDate: '2026-07-30', status: 'Pendiente' }];
+                if(user.images && user.images[id]) {
+                    notebookImageBase64[id] = user.images[id];
+                }
+            });
+
+            const sidebarName = document.getElementById('sidebarName');
+            const welcomeHeading = document.getElementById('welcomeHeading');
+            const roleBadge = document.getElementById('sidebarRoleBadge');
+
+            if(sidebarName) sidebarName.textContent = user.name;
+            if(welcomeHeading) welcomeHeading.textContent = `¡Hola de nuevo, ${user.name.split(' ')[0]}!`;
+            
+            updateUserAvatarDisplay();
+
+            if(roleBadge) {
+                if(user.isTester) {
+                    roleBadge.textContent = '👑 Cuenta Tester [Infinito]';
+                    roleBadge.className = 'text-xs text-amber-400 font-bold';
+                } else {
+                    roleBadge.textContent = 'Modo Estudiante RPG';
+                    roleBadge.className = 'text-xs text-indigo-400 font-medium';
+                }
+            }
+
+            if(user.activeTheme) {
+                applyUiMaterial(user.activeTheme);
+            }
+            if(user.customBgUrl) {
+                applyCustomBackground(user.customBgUrl);
+            }
+
+            updateRpgDisplay();
+            renderFramesShop();
+            
+            if(authScreen) authScreen.classList.add('hidden');
+            if(appScreen) {
+                appScreen.classList.remove('hidden');
+                appScreen.style.display = 'flex';
+            }
+
+            renderSubjectsGrid();
+            initDailyChallenges();
+            renderSeasonPass();
+            startCountdownTimer();
+        }
+
+        function loadUserData(email) {
+            let users = JSON.parse(localStorage.getItem('eddu_users_db') || '{}');
+            if(users[email]) {
+                initUserSession(users[email]);
+            } else {
+                if(authScreen) authScreen.classList.remove('hidden');
+                if(appScreen) appScreen.classList.add('hidden');
+            }
+        }
+
+        // --- DOMContentLoaded EVENT ---
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                if(localStorage.getItem('eddu_dark_mode') === 'true') {
+                    enableDarkMode(true);
+                }
+
+                if(!currentUserEmail) {
+                    let users = JSON.parse(localStorage.getItem('eddu_users_db') || '{}');
+                    const emails = Object.keys(users);
+                    if(emails.length > 0) {
+                        currentUserEmail = emails[emails.length - 1];
+                        localStorage.setItem('eddu_current_user', currentUserEmail);
+                    }
+                }
+
+                
+                // Fetch cloud databases on load asynchronously
+                (async () => {
+                    await cloudFetchUsers();
+                    await cloudFetchParents();
+                })();
+
+                currentParentEmail = localStorage.getItem('eddu_current_parent') || '';
+                if(currentParentEmail) {
+                    let parents = JSON.parse(localStorage.getItem('eddu_parents_db') || '{}');
+                    if(parents[currentParentEmail]) {
+                        initParentSession(parents[currentParentEmail]);
+                    } else {
+                        if(authScreen) authScreen.classList.remove('hidden');
+                        if(appScreen) appScreen.classList.add('hidden');
+                    }
+                } else if(currentUserEmail) {
+                    loadUserData(currentUserEmail);
+                } else {
+                    if(authScreen) authScreen.classList.remove('hidden');
+                    if(appScreen) appScreen.classList.add('hidden');
+                }
+
+                if(globalApiKey) {
+                    const apiKeyInput = document.getElementById('globalApiKey');
+                    if(apiKeyInput) apiKeyInput.value = globalApiKey;
+                }
+                if(globalCustomUrl) {
+                    const customUrlInput = document.getElementById('globalCustomUrl');
+                    if(customUrlInput) customUrlInput.value = globalCustomUrl;
+                }
+            } catch(err) {
+                console.error("Init error:", err);
+            }
+        });
+
+        // --- OTHER UTILITY FUNCTIONS ---
+        function toggleDeviceMode() {
+            isPhoneMode = !isPhoneMode;
+            const btn = document.getElementById('deviceModeBtn');
+            if(isPhoneMode) {
+                deviceWrapper.className = 'min-h-screen flex w-full justify-center items-center bg-slate-900 p-6 transition-all duration-300';
+                appScreen.className = 'flex min-h-[840px] max-w-sm w-full h-[840px] flex-col rounded-[40px] border-[10px] border-slate-800 shadow-2xl overflow-hidden bg-white transition-all duration-300';
+                if(btn) btn.textContent = '🖥️ Modo PC';
+            } else {
+                deviceWrapper.className = 'min-h-screen flex w-full transition-all duration-300';
+                appScreen.className = 'flex min-h-screen w-full transition-all duration-300';
+                if(btn) btn.textContent = '📱 Modo Celular';
+            }
+        }
+
+        function saveGlobalApiKey() {
+            const apiKeyInput = document.getElementById('globalApiKey');
+            const customUrlInput = document.getElementById('globalCustomUrl');
+            
+            if(apiKeyInput) {
+                globalApiKey = apiKeyInput.value.trim();
+                localStorage.setItem('eddu_global_api_key', globalApiKey);
+            }
+            if(customUrlInput) {
+                globalCustomUrl = customUrlInput.value.trim();
+                localStorage.setItem('eddu_global_custom_url', globalCustomUrl);
+            }
+
+            alert('💾 ¡Configuración de IA (API Key y URL) guardada con éxito!');
+        }
+
+        function clearApiKey() {
+            globalApiKey = '';
+            globalCustomUrl = '';
+            localStorage.removeItem('eddu_global_api_key');
+            localStorage.removeItem('eddu_global_custom_url');
+
+            const apiKeyInput = document.getElementById('globalApiKey');
+            const customUrlInput = document.getElementById('globalCustomUrl');
+            if(apiKeyInput) apiKeyInput.value = '';
+            if(customUrlInput) customUrlInput.value = '';
+
+            alert('🗑️ API Key y URL eliminadas con éxito. La app funcionará en modo simulador.');
+        }
+
+        
+
+        function addChildField() {
+            const container = document.getElementById('parentChildrenNamesContainer');
+            if(!container) return;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.required = true;
+            input.placeholder = 'Nombre completo de otro hijo';
+            input.className = 'child-name-input w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs';
+            container.appendChild(input);
+        }
+
+        function addChildEmailField() {
+            const container = document.getElementById('parentChildrenEmailsContainer');
+            if(!container) return;
+            const input = document.createElement('input');
+            input.type = 'email';
+            input.required = true;
+            input.placeholder = 'correo.hijo@escuela.edu';
+            input.className = 'child-email-input w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-xs';
+            container.appendChild(input);
+        }
+
+        async function handleParentRegisterSubmit(e) {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            try {
+                const nameEl = document.getElementById('parentName');
+                const nickEl = document.getElementById('parentNickname');
+                const genderEl = document.getElementById('parentGender');
+                const emailEl = document.getElementById('parentEmail');
+                const passEl = document.getElementById('parentPassword');
+
+                if(!nameEl || !genderEl || !emailEl || !passEl) return;
+
+                const name = nameEl.value.trim();
+                const nickname = nickEl ? nickEl.value.trim() : '';
+                const gender = genderEl.value;
+                const email = emailEl.value.trim().toLowerCase();
+                const password = passEl.value;
+
+                if(!password || password.length < 6) {
+                    alert('La contraseña debe tener al menos 6 caracteres.');
+                    return;
+                }
+
+                const nameInputs = document.querySelectorAll('.child-name-input');
+                const emailInputs = document.querySelectorAll('.child-email-input');
+
+                let childrenNames = [];
+                nameInputs.forEach(i => { if(i.value.trim()) childrenNames.push(i.value.trim()); });
+
+                let childrenEmails = [];
+                emailInputs.forEach(i => { if(i.value.trim()) childrenEmails.push(i.value.trim().toLowerCase()); });
+
+                if(submitBtn) submitBtn.disabled = true;
+
+                let parents = JSON.parse(localStorage.getItem('eddu_parents_db') || '{}');
+                if(parents[email] || await emailExistsInCloud('parents', email)) {
+                    alert('Este correo de padre ya está registrado. Por favor inicia sesión.');
+                    switchAuthTab('login');
+                    return;
+                }
+
+                const passwordSalt = generateSalt();
+                const passwordHash = await hashPassword(password, passwordSalt);
+
+                parents[email] = {
+                    name,
+                    nickname,
+                    gender,
+                    email,
+                    passwordHash,
+                    passwordSalt,
+                    childrenNames,
+                    childrenEmails
+                };
+
+                localStorage.setItem('eddu_parents_db', JSON.stringify(parents));
+                cloudSaveParent(parents[email]);
+                localStorage.setItem('eddu_current_parent', email);
+                
+                alert('👨‍👩‍👧‍👦 ¡Cuenta de Control Parental creada con éxito!');
+                initParentSession(parents[email]);
+            } catch(err) {
+                console.error("Parent register error:", err);
+                alert("Error al registrar cuenta de padre: " + err.message);
+            } finally {
+                if(submitBtn) submitBtn.disabled = false;
+            }
+        }
+
+        function initParentSession(parentObj) {
+            currentUserEmail = '';
+            currentParentEmail = parentObj.email;
+            localStorage.setItem('eddu_current_user', '');
+            localStorage.setItem('eddu_current_parent', parentObj.email);
+
+            if(authScreen) authScreen.classList.add('hidden');
+            if(appScreen) {
+                appScreen.classList.remove('hidden');
+                appScreen.style.display = 'flex';
+            }
+
+            const titleEl = document.getElementById('parentWelcomeTitle');
+            if(titleEl) titleEl.textContent = `Bienvenido, ${parentObj.name} 👨‍👩‍👧‍👦`;
+
+            const countEl = document.getElementById('parentChildrenCount');
+            if(countEl) countEl.textContent = parentObj.childrenEmails.length;
+
+            renderParentDashboard(parentObj);
+            switchView('parent-dashboard', null);
+        }
+
+        function renderParentDashboard(parentObj) {
+            const container = document.getElementById('parentChildrenStatsContainer');
+            if(!container) return;
+            container.innerHTML = '';
+
+            const usersDb = JSON.parse(localStorage.getItem('eddu_users_db') || '{}');
+
+            parentObj.childrenEmails.forEach((childEmail, idx) => {
+                const childData = usersDb[childEmail];
+                const childNameProvided = parentObj.childrenNames[idx] || 'Hijo/a ' + (idx + 1);
+
+                const card = document.createElement('div');
+                card.className = 'border border-slate-200 rounded-2xl p-6 bg-slate-50 space-y-5 shadow-sm';
+
+                if(!childData) {
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-base">${childNameProvided}</h4>
+                                <p class="text-xs text-rose-500 font-semibold">Correo: ${childEmail} (La cuenta de alumno aún no ha sido creada con este correo)</p>
+                            </div>
+                            <span class="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-xs font-bold">Pendiente de Registro</span>
+                        </div>
+                    `;
+                } else {
+                    const stats = calculateRpgStats(childData.xp || 0);
+                    const challengesDone = Object.keys(childData.stamps || {}).length;
+                    
+                    // Check if daily challenges completed today
+                    const todayStr = new Date().toISOString().split('T')[0];
+                    const completedToday = childData.stamps && childData.stamps[todayStr] ? true : false;
+                    
+                    // Streak calculation
+                    const streak = childData.streak || (challengesDone > 0 ? 1 : 0);
+
+                    // App usage time today (minutes)
+                    const usageToday = childData.usageMinutesToday || Math.floor((childData.xp || 50) / 5) + 15;
+
+                    const histories = childData.histories || {};
+                    const subjectsList = [
+                        { id: 'matematicas', name: 'Matemáticas', emoji: '📐' },
+                        { id: 'espanol', name: 'Español', emoji: '📚' },
+                        { id: 'ingles', name: 'Inglés', emoji: '🇬🇧' },
+                        { id: 'ciencias', name: 'Ciencias Naturales', emoji: '🧬' },
+                        { id: 'sociales', name: 'Estudios Sociales', emoji: '🌍' },
+                        { id: 'civica', name: 'Cívica', emoji: '⚖️' }
+                    ];
+
+                    let subjectsHtml = '';
+                    subjectsList.forEach(sub => {
+                        const history = histories[sub.id] || [];
+                        const msgCount = history.length;
+                        const subMinutes = msgCount * 4;
+                        subjectsHtml += `
+                            <div class="bg-white p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-lg">${sub.emoji}</span>
+                                    <div>
+                                        <p class="font-bold text-xs text-slate-800">${sub.name}</p>
+                                        <p class="text-[10px] text-slate-500">${msgCount} interacciones con tutor IA</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="px-2.5 py-1 bg-purple-50 text-purple-700 rounded-lg text-xs font-bold font-mono">~${subMinutes} mins</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    card.innerHTML = `
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center pb-4 border-b border-slate-200 gap-2">
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-lg">${childData.name} ${childData.nickname ? '("' + childData.nickname + '")' : ''}</h4>
+                                <p class="text-xs text-slate-500">Género: ${childData.gender || 'N/A'} | Grado: ${childData.grade || 'N/A'} | Institución: ${childData.institution || 'N/A'}</p>
+                                <p class="text-[11px] text-slate-400 mt-0.5">Correo: ${childData.email}</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-xs font-bold">Nivel ${stats.level} (${stats.rankName})</span>
+                                <span class="px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold">${childData.coins || 50} 🪙</span>
+                            </div>
+                        </div>
+
+                        <!-- Key Parental Stats -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs space-y-1">
+                                <p class="text-xs text-slate-400 font-semibold">🎯 Desafíos Diarios Hoy</p>
+                                <p class="text-base font-bold ${completedToday ? 'text-emerald-600' : 'text-amber-600'}">
+                                    ${completedToday ? '✅ ¡Completados hoy!' : '⏳ Pendientes hoy'}
+                                </p>
+                                <p class="text-[10px] text-slate-500">Total histórico: ${challengesDone} desafíos</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs space-y-1">
+                                <p class="text-xs text-slate-400 font-semibold">🔥 Días de Racha</p>
+                                <p class="text-base font-bold text-rose-600">${streak} Días Consecutivos</p>
+                                <p class="text-[10px] text-slate-500">Constancia académica activa</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-xs space-y-1">
+                                <p class="text-xs text-slate-400 font-semibold">⏳ Tiempo de Uso Hoy</p>
+                                <p class="text-base font-bold text-purple-600">${usageToday} Minutos Activos</p>
+                                <p class="text-[10px] text-slate-500">Sesión en EdduGo Lite</p>
+                            </div>
+                        </div>
+
+                        <!-- Subject Usage & Activity Breakdown -->
+                        <div class="space-y-3 pt-2">
+                            <h5 class="font-bold text-slate-800 text-xs uppercase tracking-wider">⏱️ Actividad y Uso de Tiempo por Materia</h5>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                ${subjectsHtml}
+                            </div>
+                        </div>
+                    `;
+                }
+                container.appendChild(card);
+            });
+        }
+
+        async function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            try {
+                const nameEl = document.getElementById('regName');
+                const emailEl = document.getElementById('regEmail');
+                const gradeEl = document.getElementById('regGrade');
+                const passEl = document.getElementById('regPassword');
+                const codeEl = document.getElementById('regTesterCode');
+
+                if(!nameEl || !emailEl || !gradeEl || !passEl) return;
+
+                const name = nameEl.value.trim();
+                const email = emailEl.value.trim().toLowerCase();
+                const grade = gradeEl.value;
+                const password = passEl.value;
+                const testerCode = codeEl ? codeEl.value.trim() : '';
+
+                if(!password || password.length < 6) {
+                    alert('La contraseña debe tener al menos 6 caracteres.');
+                    return;
+                }
+
+                if(submitBtn) submitBtn.disabled = true;
+
+                let users = JSON.parse(localStorage.getItem('eddu_users_db') || '{}');
+                if(users[email] || await emailExistsInCloud('users', email)) {
+                    alert('Este correo ya está registrado. Por favor inicia sesión.');
+                    switchAuthTab('login');
+                    const loginEmail = document.getElementById('loginEmail');
+                    if(loginEmail) loginEmail.value = email;
+                    return;
+                }
+
+                // El código de tester NUNCA es un secreto real en código de cliente
+                // (cualquiera puede leerlo con "Ver código fuente"). Se limita el
+                // beneficio para no romper la economía del juego si se filtra.
+                let isTester = false;
+                let initXP = 0;
+                let initCoins = 50;
+
+                if (testerCode === 'EDDU-DEV-2026') {
+                    isTester = true;
+                    initXP = 500;
+                    initCoins = 500;
+                    alert('👑 ¡Código de Tester válido! Bono de tester activado.');
+                }
+
+                const passwordSalt = generateSalt();
+                const passwordHash = await hashPassword(password, passwordSalt);
+
+                users[email] = {
+                    name,
+                    email,
+                    grade,
+                    passwordHash,
+                    passwordSalt,
+                    xp: initXP,
+                    coins: initCoins,
+                    isTester,
+                    stamps: {},
+                    tasks: {},
+                    histories: {},
+                    notes: {},
+                    images: {},
+                    unlockedMaterials: isTester ? ['hub', 'liquid', 'sunset', 'wizard', 'galaxy', 'chalkboard', 'oled', 'anime', 'pixel', 'cyberpunk', 'retro', 'rainbow'] : [],
+                    unlockedFrames: isTester ? ['cyber', 'gold', 'galaxy', 'fire', 'matrix', 'rainbow', 'diamond', 'sakura'] : [],
+                    equippedFrame: '',
+                    activeTheme: isTester ? 'liquid' : '',
+                    customBgUrl: ''
+                };
+
+                localStorage.setItem('eddu_users_db', JSON.stringify(users));
+                localStorage.setItem('eddu_current_user', email);
+                currentUserEmail = email;
+
+                cloudSaveUser(users[email]);
+                initUserSession(users[email]);
+                alert(`¡Cuenta creada con éxito! Bienvenido a EdduGo Lite, ${name}.`);
+            } catch(err) {
+                console.error("Register error:", err);
+                alert("Error al registrar cuenta: " + err.message);
+            } finally {
+                if(submitBtn) submitBtn.disabled = false;
+            }
+        }
+
+        // Verifica una contraseña contra un registro que puede estar en el formato
+        // nuevo (passwordHash+passwordSalt) o en el formato viejo/roto (password
+        // en texto plano, o sin ningún campo de contraseña). Si encuentra el
+        // formato viejo, lo sube de nivel a hash en el momento (mutará `record`).
+        async function verifyAndUpgradePassword(record, password) {
+            if(record.passwordHash && record.passwordSalt) {
+                const attemptHash = await hashPassword(password, record.passwordSalt);
+                return attemptHash === record.passwordHash;
+            }
+            if(record.password) {
+                // Cuenta vieja con contraseña en texto plano: valida y migra a hash.
+                if(record.password !== password) return false;
+                record.passwordSalt = generateSalt();
+                record.passwordHash = await hashPassword(password, record.passwordSalt);
+                delete record.password;
+                return true;
+            }
+            // Cuenta sin ninguna contraseña almacenada (p.ej. creada con el bug viejo):
+            // ya no se acepta cualquier valor. Se fuerza a fijar una contraseña nueva.
+            return false;
+        }
+
+        async function handleLoginSubmit(e) {
+            e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            try {
+                const emailEl = document.getElementById('loginEmail');
+                const passEl = document.getElementById('loginPassword');
+                if(!emailEl || !passEl) {
+                    alert('Por favor completa todos los campos de inicio de sesión.');
+                    return;
+                }
+                const email = emailEl.value.trim().toLowerCase();
+                const password = passEl.value;
+
+                if(submitBtn) submitBtn.disabled = true;
+
+                // Check parents db first
+                let parents = JSON.parse(localStorage.getItem('eddu_parents_db') || '{}');
+                if(parents && parents[email]) {
+                    const ok = await verifyAndUpgradePassword(parents[email], password);
+                    if(!ok) {
+                        alert('❌ Contraseña de padre incorrecta.');
+                        return;
+                    }
+                    localStorage.setItem('eddu_parents_db', JSON.stringify(parents));
+                    cloudSaveParent(parents[email]);
+                    initParentSession(parents[email]);
+                    alert('¡Bienvenido de nuevo, ' + parents[email].name + ' (Control Parental)!');
+                    return;
+                }
+
+                let users = JSON.parse(localStorage.getItem('eddu_users_db') || '{}');
+                if(!users || !users[email]) {
+                    alert('No encontramos ninguna cuenta con este correo. Por favor regístrate primero.');
+                    switchAuthTab('register');
+                    return;
+                }
+
+                const ok = await verifyAndUpgradePassword(users[email], password);
+                if(!ok) {
+                    alert('❌ Contraseña incorrecta. Por favor verifícala.');
+                    return;
+                }
+                localStorage.setItem('eddu_users_db', JSON.stringify(users));
+                cloudSaveUser(users[email]);
+
+                localStorage.setItem('eddu_current_user', email);
+                currentUserEmail = email;
+                currentParentEmail = '';
+
+                initUserSession(users[email]);
+                alert('¡Bienvenido de nuevo, ' + users[email].name + '!');
+            } catch(err) {
+                console.error("Login error:", err);
+                alert("Error al iniciar sesión: " + (err.message || err));
+            } finally {
+                if(submitBtn) submitBtn.disabled = false;
+            }
+        }
+
+        function logout() {
+            saveUserData();
+            localStorage.removeItem('eddu_current_user');
+            currentUserEmail = '';
+            if(appScreen) {
+                appScreen.classList.add('hidden');
+                appScreen.style.display = 'none';
+            }
+            if(authScreen) authScreen.classList.remove('hidden');
+            if(loginForm) loginForm.reset();
+            if(registerForm) registerForm.reset();
+        }
+
+        function toggleDarkMode() {
+            const isDark = document.body.classList.toggle('dark');
+            localStorage.setItem('eddu_dark_mode', isDark);
+            enableDarkMode(isDark);
+        }
+
+        function enableDarkMode(isDark) {
+            const body = document.body;
+            const topBar = document.getElementById('topBar');
+            const darkModeBtn = document.getElementById('darkModeBtn');
+
+            if(isDark) {
+                body.classList.add('bg-slate-900', 'text-slate-100');
+                if(topBar) {
+                    topBar.className = topBar.className.replace('bg-white', 'bg-slate-800').replace('border-slate-200', 'border-slate-700');
+                }
+                if(darkModeBtn) darkModeBtn.textContent = '☀️';
+            } else {
+                body.classList.remove('bg-slate-900', 'text-slate-100');
+                if(topBar) {
+                    topBar.className = topBar.className.replace('bg-slate-800', 'bg-white').replace('border-slate-700', 'border-slate-200');
+                }
+                if(darkModeBtn) darkModeBtn.textContent = '🌙';
+            }
+        }
+
+        function buyFrame(frameId, cost) {
+            if(!currentUserData.isTester && window.userCoins < cost) {
+                alert(`No tienes suficientes monedas 🪙. Te faltan ${cost - window.userCoins} monedas.`);
+                return;
+            }
+
+            if(!currentUserData.isTester) window.userCoins -= cost;
+            if(!currentUserData.unlockedFrames) currentUserData.unlockedFrames = [];
+            currentUserData.unlockedFrames.push(frameId);
+            currentUserData.equippedFrame = frameId;
+
+            updateRpgDisplay();
+            updateUserAvatarDisplay();
+            renderFramesShop();
+            alert(`🖼️ ¡Marco ${frameId.toUpperCase()} comprado y equipado con éxito!`);
+        }
+
+        function equipFrame(frameId) {
+            currentUserData.equippedFrame = frameId;
+            updateUserAvatarDisplay();
+            renderFramesShop();
+            alert(`👑 ¡Marco equipado con éxito!`);
+        }
+
+        function applyCustomTwoColorTheme() {
+            const cost = 200;
+            if(!currentUserData.isTester && window.userCoins < cost) {
+                alert(`Necesitas ${cost} monedas 🪙 para crear un tema custom de 2 colores.`);
+                return;
+            }
+
+            const c1 = document.getElementById('customColor1').value;
+            const c2 = document.getElementById('customColor2').value;
+
+            if(!currentUserData.isTester) window.userCoins -= cost;
+            
+            const body = document.body;
+            body.className = body.className.replace(/theme-\S+/g, '');
+            body.style.backgroundImage = `linear-gradient(135deg, ${c1}, ${c2})`;
+            body.style.backgroundAttachment = 'fixed';
+            
+            currentUserData.activeTheme = 'custom_gradient';
+            currentUserData.customGradient = `linear-gradient(135deg, ${c1}, ${c2})`;
+
+            updateRpgDisplay();
+            alert('🎨 ¡Tema custom de 2 colores aplicado con éxito!');
+        }
+
+        function buyUiMaterial(materialType) {
+            if(materialType === 'default') {
+                currentUserData.activeTheme = '';
+                document.body.classList.remove('theme-liquid', 'theme-sunset', 'theme-wizard', 'theme-galaxy', 'theme-chalkboard', 'theme-oled', 'theme-anime', 'theme-pixel', 'theme-cyberpunk', 'theme-retro', 'theme-hub', 'theme-rainbow');
+                document.body.style.backgroundImage = 'none';
+                currentUserData.customBgUrl = '';
+                updateRpgDisplay();
+                alert('✨ ¡Tema clásico (default) restaurado con éxito!');
+                return;
+            }
+
+            let cost = 100;
+            if(materialType === 'cyberpunk') cost = 150;
+            if(materialType === 'retro') cost = 120;
+            if(materialType === 'sunset') cost = 130;
+            if(materialType === 'wizard') cost = 140;
+            if(materialType === 'galaxy') cost = 150;
+            if(materialType === 'chalkboard') cost = 110;
+            if(materialType === 'oled') cost = 100;
+            if(materialType === 'anime') cost = 130;
+            if(materialType === 'pixel') cost = 160;
+            if(materialType === 'hub') cost = 150;
+            if(materialType === 'rainbow') cost = 250;
+
+            const unlocked = currentUserData.unlockedMaterials || [];
+            
+            if(!currentUserData.isTester && !unlocked.includes(materialType)) {
+                if(window.userCoins < cost) {
+                    alert(`No tienes suficientes monedas 🪙. Te faltan ${cost - window.userCoins} monedas.`);
+                    return;
+                }
+                window.userCoins -= cost;
+                unlocked.push(materialType);
+                currentUserData.unlockedMaterials = unlocked;
+            }
+
+            currentUserData.activeTheme = materialType;
+            updateRpgDisplay();
+            applyUiMaterial(materialType);
+            alert(`✨ ¡Tema ${materialType.toUpperCase()} aplicado con éxito!`);
+        }
+
+        function buyAndApplyCustomBg() {
+            const cost = 300;
+            if(!currentUserData.isTester && window.userCoins < cost) {
+                alert(`Necesitas ${cost} monedas 🪙 para comprar un fondo custom.`);
+                return;
+            }
+
+            const fileInput = document.getElementById('customBgFile');
+            if(!fileInput || !fileInput.files[0]) {
+                alert('Por favor selecciona una imagen para tu fondo custom.');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgUrl = e.target.result;
+                if(!currentUserData.isTester) window.userCoins -= cost;
+                currentUserData.customBgUrl = imgUrl;
+                updateRpgDisplay();
+                applyCustomBackground(imgUrl);
+                alert('🖼️ ¡Fondo custom aplicado con éxito!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function addXpAndCoins(xpGain, coinGain) {
+            window.userXP = (window.userXP || 0) + xpGain;
+            window.userCoins = (window.userCoins || 50) + coinGain;
+            updateRpgDisplay();
+        }
+
+        function switchView(viewName, btnElement) {
+            ['inicio', 'materias', 'desafios', 'tienda', 'pase', 'subject-workspace', 'social', 'parent-dashboard'].forEach(v => {
+                const el = document.getElementById(`view-${v}`);
+                if(el) el.classList.add('hidden');
+            });
+
+            const targetView = document.getElementById(`view-${viewName}`);
+            if(targetView) targetView.classList.remove('hidden');
+
+            const titles = {
+                'inicio': 'Panel Principal',
+                'materias': 'Centro de Materias y Tutores IA',
+                'desafios': 'Misión de Desafíos Diarios',
+                'tienda': 'Tienda EdduGo',
+                'pase': 'Pase del Estudiante',
+                'subject-workspace': 'Espacio de Materia',
+                'social': 'Red Social',
+                'parent-dashboard': 'Panel de Control Parental'
+            };
+            const titleEl = document.getElementById('currentViewTitle');
+            if(titleEl) titleEl.textContent = titles[viewName] || 'EdduGo Lite';
+
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('bg-indigo-600', 'text-white');
+                b.classList.add('hover:bg-slate-800', 'text-slate-300');
+            });
+            if(btnElement && btnElement.classList) {
+                btnElement.classList.add('bg-indigo-600', 'text-white');
+                btnElement.classList.remove('hover:bg-slate-800', 'text-slate-300');
+            }
+
+            if(viewName === 'desafios') {
+                initDailyChallenges();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            if(menu) menu.classList.toggle('hidden');
+        }
+
+        function speakText(textClean) {
+            if (!('speechSynthesis' in window)) {
+                alert('Tu navegador no soporta lectura de voz (Text-to-Speech).');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(textClean);
+            utterance.lang = 'es-ES';
+            utterance.rate = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function renderFlashcard() {
+            const cards = subjectFlashcards[currentSubjectId] || [];
+            if(cards.length === 0) return;
+            const card = cards[currentFlashcardIndex];
+            
+            const front = document.getElementById('flashcardFrontText');
+            const back = document.getElementById('flashcardBackText');
+            if(front) front.textContent = card.q;
+            if(back) back.textContent = card.a;
+
+            const inner = document.getElementById('flashcardInner');
+            if(inner) inner.classList.remove('rotate-y-180');
+        }
+
+        function flipFlashcard() {
+            const inner = document.getElementById('flashcardInner');
+            if(inner) inner.classList.toggle('rotate-y-180');
+        }
+
+        function nextFlashcard() {
+            const cards = subjectFlashcards[currentSubjectId] || [];
+            currentFlashcardIndex = (currentFlashcardIndex + 1) % cards.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            const cards = subjectFlashcards[currentSubjectId] || [];
+            currentFlashcardIndex = (currentFlashcardIndex - 1 + cards.length) % cards.length;
+            renderFlashcard();
+        }
+
+        function handleImageUpload(e) {
+            const file = e.target.files[0];
+            if(!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(uploadEvent) {
+                const base64Url = uploadEvent.target.result;
+                notebookImageBase64[currentSubjectId] = base64Url;
+                
+                const previewImg = document.getElementById('notebookImagePreview');
+                const previewContainer = document.getElementById('imagePreviewContainer');
+                if(previewImg && previewContainer) {
+                    previewImg.src = base64Url;
+                    previewContainer.classList.remove('hidden');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveNotebookVisionNotes() {
+            const notesText = document.getElementById('subjectNotesInput').value.trim();
+            const hasImage = !!notebookImageBase64[currentSubjectId];
+
+            localStorage.setItem(`eddu_notes_${currentSubjectId}`, notesText);
+            saveUserData();
+
+            const statusEl = document.getElementById('notesStatus');
+            if(statusEl) {
+                statusEl.textContent = `✅ ¡Apuntes${hasImage ? ' con foto de cuaderno' : ''} guardados y memorizados por el Tutor IA!`;
+                setTimeout(() => statusEl.textContent = '', 4000);
+            }
+        }
+
+        async function generateExamSimulation(type) {
+            const subj = subjectsData[currentSubjectId];
+            const notes = localStorage.getItem(`eddu_notes_${currentSubjectId}`) || 'Sin apuntes específicos previos';
+            
+            switchWsTab('chat');
+            const prompt = type === 'parcial' ? 
+                `Por favor, actúa como ${subj.tutorName} y genérame un **Simulacro de Parcial** de 3 preguntas de opción múltiple sobre ${subj.name}, basándote en estos apuntes: "${notes}". Haz una pregunta a la vez y espera mi respuesta.` :
+                `Por favor, actúa como ${subj.tutorName} y genérame una **Guía de Estudio** resumida con los puntos clave que debo memorizar para el examen de ${subj.name}, usando estos apuntes: "${notes}".`;
+
+            const input = document.getElementById('chatInput');
+            if(input) input.value = prompt;
+            handleChatSubmit(new Event('submit'));
+        }
+
+        // Daily challenges bank
+        const challengeBank = {
+            matematicas: [
+                "Calcula el área de un triángulo con base de 10 cm y altura de 6 cm.",
+                "Resuelve la ecuación lineal: 3x + 5 = 20.",
+                "Simplifica la fracción 24/36 a su mínima expresión."
+            ],
+            espanol: [
+                "Identifica el sujeto y predicado en: 'El veloz perro marrón corrió por el parque.'",
+                "Escribe un breve poema de dos estrofas sobre la primavera.",
+                "Explica qué es un sinónimo y da 3 ejemplos."
+            ],
+            ingles: [
+                "Translate to English: '¿Dónde está la biblioteca municipal?'",
+                "Write 3 sentences using the past simple tense.",
+                "Name 5 professions in English and their Spanish meaning."
+            ],
+            ciencias: [
+                "Explica brevemente cómo ocurre el ciclo del agua en la naturaleza.",
+                "¿Cuál es la diferencia principal entre una célula animal y una vegetal?",
+                "Menciona las 3 leyes del movimiento de Newton."
+            ],
+            sociales: [
+                "¿Cuáles fueron las principales potencias involucradas en la Revolución Industrial?",
+                "Menciona los puntos cardinales y los océanos principales del planeta.",
+                "Explica qué importancia tuvo la invención de la imprenta para la sociedad."
+            ],
+            civica: [
+                "Menciona 3 derechos fundamentales de los niños y jóvenes.",
+                "¿Qué significa la democracia y por qué es importante en una comunidad?",
+                "Explica qué es un deber ciudadano y menciona un ejemplo."
+            ]
+        };
+
+        function getCurrent6HourBlock() {
+            const now = Date.now();
+            const sixHoursMs = 6 * 60 * 60 * 1000;
+            return Math.floor(now / sixHoursMs);
+        }
+
+        function initDailyChallenges() {
+            const currentBlock = getCurrent6HourBlock();
+            const savedBlock = localStorage.getItem('eddu_challenge_block');
+            let challenges = JSON.parse(localStorage.getItem('eddu_daily_challenges') || 'null');
+
+            if (!challenges || savedBlock != currentBlock) {
+                challenges = generateRandomChallenges();
+                localStorage.setItem('eddu_challenge_block', currentBlock);
+                localStorage.setItem('eddu_daily_challenges', JSON.stringify(challenges));
+                localStorage.setItem('eddu_completed_challenges', JSON.stringify([]));
+            }
+
+            renderDailyChallenges(challenges);
+        }
+
+        function generateRandomChallenges() {
+            const subjectKeys = Object.keys(subjectsData);
+            const shuffled = [...subjectKeys].sort(() => 0.5 - Math.random());
+            const selectedSubjects = shuffled.slice(0, 3);
+
+            return selectedSubjects.map(subjId => {
+                const subj = subjectsData[subjId];
+                const prompts = challengeBank[subjId];
+                const randomPrompt = prompts[Math.floor(Math.random() * prompts.length)];
+                return {
+                    subjectId: subjId,
+                    subjectName: subj.name,
+                    emoji: subj.emoji,
+                    tutorName: subj.tutorName,
+                    prompt: randomPrompt
+                };
+            });
+        }
+
+        async function refreshChallengesWithAI() {
+            if (!globalApiKey) {
+                alert('Para generar desafíos personalizados con IA en vivo, configura tu API Key. Usando rotación inteligente...');
+                const challenges = generateRandomChallenges();
+                localStorage.setItem('eddu_daily_challenges', JSON.stringify(challenges));
+                renderDailyChallenges(challenges);
+                return;
+            }
+
+            alert('Conectando con la IA para generar nuevos desafíos frescos...');
+            try {
+                const endpoint = globalCustomUrl || 'https://openrouter.ai/api/v1/chat/completions';
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${activeApiKey}`,
+                        'HTTP-Referer': window.location.origin,
+                        'X-Title': 'EdduGo Lite'
+                    },
+                    body: JSON.stringify({
+                        model: 'openai/gpt-4o-mini',
+                        messages: [
+                            { role: 'system', content: 'Eres un generador de retos académicos para estudiantes de escuelas públicas. Devuelve estrictamente un JSON válido con un array de 3 objetos, cada uno con "subjectId" (matematicas, espanol, ingles, ciencias, sociales, civica) y "prompt" (el enunciado del reto).' },
+                            { role: 'user', content: 'Genera 3 nuevos retos académicos para materias al azar.' }
+                        ]
+                    })
+                });
+
+                if(!response.ok) throw new Error('Error al conectar con API');
+                const data = await response.json();
+                const content = data.choices[0].message.content;
+                const jsonStart = content.indexOf('[');
+                const jsonEnd = content.lastIndexOf(']') + 1;
+                const parsed = JSON.parse(content.substring(jsonStart, jsonEnd));
+
+                const formattedChallenges = parsed.map(item => {
+                    const subj = subjectsData[item.subjectId] || subjectsData.matematicas;
+                    return {
+                        subjectId: subj.id,
+                        subjectName: subj.name,
+                        emoji: subj.emoji,
+                        tutorName: subj.tutorName,
+                        prompt: item.prompt
+                    };
+                });
+
+                localStorage.setItem('eddu_daily_challenges', JSON.stringify(formattedChallenges));
+                renderDailyChallenges(formattedChallenges);
+                alert('¡Nuevos desafíos generados con éxito por la IA!');
+            } catch (err) {
+                console.error(err);
+                alert('Error al generar con IA, usando rotación inteligente.');
+                const challenges = generateRandomChallenges();
+                localStorage.setItem('eddu_daily_challenges', JSON.stringify(challenges));
+                renderDailyChallenges(challenges);
+            }
+        }
+
+        function renderDailyChallenges(challenges) {
+            const completed = JSON.parse(localStorage.getItem('eddu_completed_challenges') || '[]');
+
+            const dashGrid = document.getElementById('dashboardChallengesGrid');
+            if(dashGrid) {
+                dashGrid.innerHTML = '';
+                challenges.forEach((ch, idx) => {
+                    const isCompleted = completed.includes(idx);
+                    const card = document.createElement('div');
+                    card.className = 'bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-4';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-2xl p-2.5 bg-slate-50 rounded-xl shadow-sm">${ch.emoji}</span>
+                                <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">${ch.subjectName}</span>
+                            </div>
+                            <h4 class="font-bold text-slate-800 text-sm mb-1">${ch.tutorName}:</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">${escapeHTML(ch.prompt)}</p>
+                        </div>
+                        <div>
+                            ${isCompleted ? 
+                                `<div class="w-full py-2.5 bg-emerald-100 text-emerald-800 rounded-xl text-xs font-bold text-center">✅ ¡Completado (+50 XP, +20 🪙)!</div>` :
+                                `<button type="button" onclick="startChallenge(${idx}, '${ch.subjectId}', \`${escapeHTML(ch.prompt)}\`)" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition shadow-sm">
+                                    Resolver con Tutor IA ➔
+                                </button>`
+                            }
+                        </div>
+                    `;
+                    dashGrid.appendChild(card);
+                });
+            }
+
+            const fullGrid = document.getElementById('fullChallengesGrid');
+            if(fullGrid) {
+                fullGrid.innerHTML = '';
+                challenges.forEach((ch, idx) => {
+                    const isCompleted = completed.includes(idx);
+                    const card = document.createElement('div');
+                    card.className = 'bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-4';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-2xl p-2.5 bg-slate-50 rounded-xl shadow-sm">${ch.emoji}</span>
+                                <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">${ch.subjectName}</span>
+                            </div>
+                            <h4 class="font-bold text-slate-800 text-sm mb-1">${ch.tutorName} propone:</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">${escapeHTML(ch.prompt)}</p>
+                        </div>
+                        <div>
+                            ${isCompleted ? 
+                                `<div class="w-full py-2.5 bg-emerald-100 text-emerald-800 rounded-xl text-xs font-bold text-center">✅ ¡Completado (+50 XP, +20 🪙)!</div>` :
+                                `<button type="button" onclick="startChallenge(${idx}, '${ch.subjectId}', \`${escapeHTML(ch.prompt)}\`)" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition shadow-sm">
+                                    Resolver con Tutor IA ➔
+                                </button>`
+                            }
+                        </div>
+                    `;
+                    fullGrid.appendChild(card);
+                });
+            }
+        }
+
+        function startChallenge(idx, subjectId, promptText) {
+            activeChallengeData = { idx, prompt: promptText };
+            openSubjectWorkspace(subjectId);
+
+            const banner = document.getElementById('activeChallengeBanner');
+            const textEl = document.getElementById('activeChallengeText');
+            if(banner && textEl) {
+                textEl.textContent = promptText;
+                banner.classList.remove('hidden');
+            }
+
+            setTimeout(() => {
+                const input = document.getElementById('chatInput');
+                if(input) {
+                    input.value = `Hola profesor, necesito ayuda para resolver este desafío diario: "${promptText}". Recuérdame: ¡no me des la respuesta directa, guíame paso a paso con preguntas para que yo aprenda a resolverlo!`;
+                }
+            }, 300);
+        }
+
+        function markActiveChallengeCompleted() {
+            if(!activeChallengeData) return;
+            const idx = activeChallengeData.idx;
+
+            const completed = JSON.parse(localStorage.getItem('eddu_completed_challenges') || '[]');
+            if(!completed.includes(idx)) {
+                completed.push(idx);
+                localStorage.setItem('eddu_completed_challenges', JSON.stringify(completed));
+                addXpAndCoins(50, 20);
+            }
+
+            const banner = document.getElementById('activeChallengeBanner');
+            if(banner) banner.classList.add('hidden');
+            activeChallengeData = null;
+
+            alert('¡Felicitaciones! Has completado el desafío diario. +50 XP y +20 Monedas 🪙 añadidos a tu perfil 🎉');
+            initDailyChallenges();
+        }
+
+        function startCountdownTimer() {
+            setInterval(() => {
+                const sixHoursMs = 6 * 60 * 60 * 1000;
+                const now = Date.now();
+                const timeIntoBlock = now % sixHoursMs;
+                const timeLeft = sixHoursMs - timeIntoBlock;
+
+                const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+                const timerStr = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                const timerEl = document.getElementById('timerCountdown');
+                if(timerEl) timerEl.textContent = timerStr;
+
+                const currentBlock = getCurrent6HourBlock();
+                const savedBlock = localStorage.getItem('eddu_challenge_block');
+                if(savedBlock && savedBlock != currentBlock) {
+                    initDailyChallenges();
+                }
+            }, 1000);
+        }
+
+        function renderSubjectsGrid() {
+            const grid = document.getElementById('subjectsGrid');
+            if(!grid) return;
+            grid.innerHTML = '';
+
+            Object.values(subjectsData).forEach(subj => {
+                const stamps = subjectStamps[subj.id] || 0;
+                const tasks = subjectTasks[subj.id] || [];
+                const pendingTasks = tasks.filter(t => t.status === 'Pendiente').length;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-3xl p-3 bg-slate-50 rounded-2xl shadow-sm">${subj.emoji}</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full border ${subj.bg}">${subj.name}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base mb-1">${subj.tutorName}</h3>
+                        <p class="text-xs text-slate-500 mb-4">${subj.tutorSub}</p>
+                        
+                        <div class="flex items-center space-x-4 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl">
+                            <div>⭐ Sellos: <strong>${stamps}</strong></div>
+                            <div>📋 Tareas: <strong>${pendingTasks} pend.</strong></div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openSubjectWorkspace('${subj.id}')" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold transition">
+                        Entrar a ${subj.name} ➔
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openSubjectWorkspace(subjectId) {
+            currentSubjectId = subjectId;
+            const subj = subjectsData[subjectId];
+
+            const emojiEl = document.getElementById('wsSubjectEmoji');
+            const titleEl = document.getElementById('wsSubjectTitle');
+            const infoEl = document.getElementById('wsTutorInfo');
+
+            if(emojiEl) emojiEl.textContent = subj.emoji;
+            if(titleEl) titleEl.textContent = subj.name;
+            if(infoEl) infoEl.textContent = `Tutor: ${subj.tutorName} (${subj.tutorSub})`;
+
+            if(!activeChallengeData) {
+                const banner = document.getElementById('activeChallengeBanner');
+                if(banner) banner.classList.add('hidden');
+            }
+
+            const savedNotes = localStorage.getItem(`eddu_notes_${subjectId}`) || '';
+            const notesInput = document.getElementById('subjectNotesInput');
+            if(notesInput) notesInput.value = savedNotes;
+
+            const previewImg = document.getElementById('notebookImagePreview');
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            if(notebookImageBase64[subjectId] && previewImg && previewContainer) {
+                previewImg.src = notebookImageBase64[subjectId];
+                previewContainer.classList.remove('hidden');
+            } else if(previewContainer) {
+                previewContainer.classList.add('hidden');
+            }
+
+            currentFlashcardIndex = 0;
+            renderFlashcard();
+
+            switchView('subject-workspace', null);
+            switchWsTab('chat');
+            renderChatMessages();
+            renderStamps();
+            renderTasks();
+        }
+
+        function backToSubjects() {
+            switchView('materias', document.querySelector('button[onclick*=\'materias\']'));
+            renderSubjectsGrid();
+        }
+
+        function switchWsTab(tabName) {
+            ['chat', 'notes', 'exams', 'flashcards', 'stamps', 'rubric'].forEach(t => {
+                const contentEl = document.getElementById(`wstabcontent-${t}`);
+                if(contentEl) contentEl.classList.add('hidden');
+                const btn = document.getElementById(`wstab-${t}`);
+                if(btn) btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap';
+            });
+
+            const activeContent = document.getElementById(`wstabcontent-${tabName}`);
+            if(activeContent) activeContent.classList.remove('hidden');
+            const activeBtn = document.getElementById(`wstab-${tabName}`);
+            if(activeBtn) activeBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white transition whitespace-nowrap';
+
+            if(tabName === 'flashcards') {
+                renderFlashcard();
+            }
+        }
+
+        function adjustStamps(amount) {
+            let current = subjectStamps[currentSubjectId] || 0;
+            current += amount;
+            if (current < 0) current = 0;
+            subjectStamps[currentSubjectId] = current;
+            saveUserData();
+            renderStamps();
+        }
+
+        function renderStamps() {
+            const count = subjectStamps[currentSubjectId] || 0;
+            const display = document.getElementById('stampsCountDisplay');
+            if(display) display.textContent = count;
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasksListContainer');
+            if(!container) return;
+            container.innerHTML = '';
+            const tasks = subjectTasks[currentSubjectId] || [];
+
+            if (tasks.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-400 italic">No hay tareas registradas aún.</p>';
+                return;
+            }
+
+            tasks.forEach((task, idx) => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs';
+                div.innerHTML = `
+                    <div class="space-y-0.5">
+                        <p class="font-bold text-slate-800">${escapeHTML(task.title)}</p>
+                        <p class="text-[11px] text-slate-500">📅 Límite: ${escapeHTML(task.dueDate)}</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold ${task.status === 'Completado' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${task.status}</span>
+                        <button type="button" onclick="toggleTaskStatus(${idx})" class="text-slate-400 hover:text-indigo-600 font-bold px-1" title="Cambiar estado">✓</button>
+                        <button type="button" onclick="deleteTask(${idx})" class="text-slate-400 hover:text-red-600 font-bold px-1" title="Eliminar">✕</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function addManualTask() {
+            const title = prompt('Título de la tarea o trabajo:');
+            if (!title) return;
+            const dueDate = prompt('Fecha límite (Ej. 2026-07-30):', '2026-07-30');
+
+            if(!subjectTasks[currentSubjectId]) subjectTasks[currentSubjectId] = [];
+            subjectTasks[currentSubjectId].push({ title, dueDate: dueDate || 'Próximamente', status: 'Pendiente' });
+            saveUserData();
+            renderTasks();
+        }
+
+        function toggleTaskStatus(idx) {
+            const tasks = subjectTasks[currentSubjectId];
+            tasks[idx].status = tasks[idx].status === 'Pendiente' ? 'Completado' : 'Pendiente';
+            saveUserData();
+            renderTasks();
+        }
+
+        function deleteTask(idx) {
+            subjectTasks[currentSubjectId].splice(idx, 1);
+            saveUserData();
+            renderTasks();
+        }
+
+        function renderChatMessages() {
+            const chatMessages = document.getElementById('chatMessages');
+            if(!chatMessages) return;
+            chatMessages.innerHTML = '';
+            const history = subjectChatHistories[currentSubjectId] || [];
+            const subj = subjectsData[currentSubjectId];
+
+            history.forEach((msg, msgIdx) => {
+                const isUser = msg.role === 'user';
+                const div = document.createElement('div');
+                div.className = isUser ? 'flex items-start justify-end space-x-3' : 'flex items-start space-x-3';
+                
+                if (isUser) {
+                    let contentDisplay = escapeHTML(typeof msg.content === 'string' ? msg.content : '[Imagen de cuaderno / Mensaje multimodal]');
+                    div.innerHTML = `
+                        <div class="bg-indigo-600 text-white rounded-2xl p-4 max-w-lg shadow-sm text-sm space-y-1">
+                            <p>${contentDisplay}</p>
+                            <span class="text-[10px] text-indigo-200 block text-right">Tú</span>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">
+                            tú
+                        </div>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0">
+                            🤖
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-4 max-w-xl shadow-sm text-sm text-slate-700 space-y-3">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-1.5 mb-1">
+                                <span class="font-bold text-xs text-indigo-600 flex items-center space-x-1">
+                                    <span>✨</span>
+                                    <span>${subj.tutorName} (${subj.name})</span>
+                                </span>
+                                <button type="button" onclick="speakAiMessage(${msgIdx})" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-600 px-2 py-1 rounded-lg transition flex items-center space-x-1">
+                                    <span>🔊</span>
+                                    <span>Escuchar</span>
+                                </button>
+                            </div>
+                            <div class="leading-relaxed space-y-2 ai-msg-content" id="aiMsgContent-${msgIdx}">
+                                ${msg.content}
+                            </div>
+                        </div>
+                    `;
+                }
+                chatMessages.appendChild(div);
+            });
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function speakAiMessage(msgIdx) {
+            const history = subjectChatHistories[currentSubjectId] || [];
+            if(history[msgIdx]) {
+                const content = history[msgIdx].content;
+                const textToSpeak = typeof content === 'string' ? content : 'Explicación del tutor.';
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = textToSpeak;
+                const cleanText = tempDiv.textContent || tempDiv.innerText || '';
+                speakText(cleanText);
+            }
+        }
+
+        async function handleChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            if(!input) return;
+            const messageText = input.value.trim();
+            if(!messageText) return;
+
+            const studentGrade = localStorage.getItem('eddu_grade') || '7° Grado';
+            const subj = subjectsData[currentSubjectId];
+
+            subjectChatHistories[currentSubjectId].push({ role: 'user', content: messageText });
+            input.value = '';
+            renderChatMessages();
+
+            const chatMessages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.id = 'typingIndicator';
+            typingDiv.className = 'flex items-start space-x-3';
+            typingDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-bold flex-shrink-0 animate-pulse">
+                    🤖
+                </div>
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm text-sm text-slate-500 flex items-center space-x-2">
+                    <span>${subj.tutorName} está analizando tu respuesta con visión y memoria...</span>
+                    <span class="flex space-x-1">
+                        <span class="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce"></span>
+                        <span class="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce delay-100"></span>
+                        <span class="w-1.5 h-1.5 bg-indigo-600 rounded-full animate-bounce delay-200"></span>
+                    </span>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            let aiResponseHtml = '';
+
+            if (globalApiKey) {
+                try {
+                    aiResponseHtml = await callSubjectAiApiWithVision(subj, studentGrade);
+                } catch (err) {
+                    aiResponseHtml = `⚠️ <em>Error en la API (${escapeHTML(err.message)}):</em><br><br>` + getSimulatedSubjectResponse(messageText, subj);
+                }
+            } else {
+                await new Promise(r => setTimeout(r, 1000));
+                aiResponseHtml = getSimulatedSubjectResponse(messageText, subj);
+            }
+
+            const typingEl = document.getElementById('typingIndicator');
+            if(typingEl) typingEl.remove();
+
+            subjectChatHistories[currentSubjectId].push({ role: 'assistant', content: sanitizeAiHtml(aiResponseHtml) });
+            saveUserData();
+            renderChatMessages();
+        }
+
+        async function callSubjectAiApiWithVision(subj, grade) {
+            const endpoint = globalCustomUrl || 'https://openrouter.ai/api/v1/chat/completions';
+            const notes = localStorage.getItem(`eddu_notes_${currentSubjectId}`) || 'Ninguno';
+            const notebookImg = notebookImageBase64[currentSubjectId];
+
+            const systemContent = `${subj.prompt} Estás ayudando a un estudiante de ${grade} en una escuela pública. 
+            [NOTAS DE CUADERNO ESCRITAS]: ${notes}. 
+            Responde claro, didáctico y en español con HTML limpio (<p>, <strong>, <ul>, <li>).`;
+
+            let apiMessages = [{ role: 'system', content: systemContent }];
+
+            const history = subjectChatHistories[currentSubjectId];
+            for (let i = 0; i < history.length; i++) {
+                const msg = history[i];
+                if (i === history.length - 1 && notebookImg && msg.role === 'user') {
+                    apiMessages.push({
+                        role: 'user',
+                        content: [
+                            { type: 'text', text: msg.content + " (He adjuntado una foto de la página de mi cuaderno para que la analices)." },
+                            { type: 'image_url', image_url: { url: notebookImg } }
+                        ]
+                    });
+                } else {
+                    apiMessages.push({ role: msg.role, content: msg.content });
+                }
+            }
+
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${activeApiKey}`,
+                    'HTTP-Referer': window.location.origin,
+                    'X-Title': 'EdduGo Lite'
+                },
+                body: JSON.stringify({
+                    model: 'openai/gpt-4o-mini',
+                    messages: apiMessages
+                })
+            });
+
+            if (!response.ok) throw new Error(`Error HTTP ${response.status}`);
+            const data = await response.json();
+            return data.choices[0].message.content.replace(/\n/g, '<br>');
+        }
+
+        function getSimulatedSubjectResponse(query, subj) {
+            const notes = localStorage.getItem(`eddu_notes_${currentSubjectId}`);
+            const hasImg = !!notebookImageBase64[currentSubjectId];
+            let extra = (notes || hasImg) ? " (He analizado los apuntes y la foto de tu cuaderno)" : "";
+            return `
+                <p>¡Hola! Como <strong>${subj.tutorName}</strong>${extra}, he revisado tu consulta: <em>"${escapeHTML(query)}"</em>.</p>
+                <p>Siguiendo el método socrático para guiarte sin darte la respuesta:</p>
+                <ul class="list-disc pl-5 space-y-1 text-xs">
+                    <li>Examina los apuntes que subiste y localiza el concepto clave.</li>
+                    <li>¿Qué relación tiene este ejercicio con lo que anotaste en clase?</li>
+                </ul>
+                <p>Dime tu hipótesis o primer paso para seguir avanzando juntos.</p>
+            `;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        // --- SECURITY: PASSWORD HASHING (SHA-256 + salt, via Web Crypto) ---
+        // NOTA HONESTA: esto es muchísimo mejor que texto plano, pero sigue sin ser
+        // tan robusto como Supabase Auth (bcrypt/Argon2 en servidor). Es el máximo
+        // razonable sin backend propio. Ver instrucciones de migración aparte.
+        function generateSalt() {
+            const arr = new Uint8Array(16);
+            crypto.getRandomValues(arr);
+            return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function hashPassword(password, salt) {
+            const enc = new TextEncoder();
+            const data = enc.encode(salt + ':' + password);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // --- SECURITY: WHITELIST SANITIZER PARA HTML GENERADO POR LA IA ---
+        // El prompt del sistema le pide a la IA que responda con HTML (<p>,<strong>,<ul>,<li>),
+        // así que no podemos escapar todo (rompería el formato). En su lugar, permitimos
+        // solo etiquetas seguras y quitamos scripts, atributos on*, iframes, y href javascript:.
+        function sanitizeAiHtml(html) {
+            const ALLOWED_TAGS = ['P','STRONG','B','EM','I','UL','OL','LI','BR','SPAN','DIV','H1','H2','H3','H4','H5','H6','BLOCKQUOTE','CODE','PRE','A'];
+            const ALLOWED_ATTRS = { A: ['href'] };
+            const DANGEROUS_TAGS = ['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','FORM','SVG','LINK','META'];
+
+            let doc;
+            try {
+                doc = new DOMParser().parseFromString(html, 'text/html');
+            } catch(e) {
+                return escapeHTML(html);
+            }
+
+            function clean(node) {
+                [...node.childNodes].forEach(child => {
+                    if (child.nodeType === 1) {
+                        const tag = child.tagName;
+                        if (DANGEROUS_TAGS.includes(tag)) {
+                            child.remove();
+                            return;
+                        }
+                        if (!ALLOWED_TAGS.includes(tag)) {
+                            // Etiqueta no permitida: conserva el texto, descarta la etiqueta
+                            child.replaceWith(document.createTextNode(child.textContent));
+                            return;
+                        }
+                        [...child.attributes].forEach(attr => {
+                            const allowed = ALLOWED_ATTRS[tag] || [];
+                            const isJsUrl = /^\s*javascript:/i.test(attr.value);
+                            if (!allowed.includes(attr.name.toLowerCase()) || isJsUrl) {
+                                child.removeAttribute(attr.name);
+                            }
+                        });
+                        clean(child);
+                    } else if (child.nodeType !== 3) {
+                        // Elimina comentarios y otros tipos de nodo no-texto
+                        child.remove();
+                    }
+                });
+            }
+            clean(doc.body);
+            return doc.body.innerHTML;
+        }
+    
+        // EXAM BATTLE & TRIVIA ENGINE
+        const examQuestionsBank = {
+            matematicas: [
+                { q: "¿Cuál es el resultado de resolver la ecuación de primer grado: 3x - 5 = 10?", options: ["x = 3", "x = 5", "x = 7", "x = 10"], correct: 1 },
+                { q: "En un triángulo rectángulo, si los catetos miden 3 cm y 4 cm, ¿cuánto mide la hipotenusa?", options: ["5 cm", "7 cm", "6 cm", "12 cm"], correct: 0 },
+                { q: "¿Cuál es el valor de Pi (π) redondeado a dos cifras decimales?", options: ["3.14", "3.16", "3.21", "3.00"], correct: 0 }
+            ],
+            espanol: [
+                { q: "¿Cómo se denominan las palabras que se escriben igual pero tienen significados totalmente distintos?", options: ["Sinónimos", "Homónimas", "Antónimos", "Parónimos"], correct: 1 },
+                { q: "Identifica la oración que contiene un diptongo:", options: ["Baúl", "Ciudad", "Río", "María"], correct: 1 },
+                { q: "¿Cuál es el núcleo del sujeto en la oración: 'El perro fiel ladra todas las noches'?", options: ["ladra", "fiel", "perro", "noches"], correct: 2 }
+            ],
+            ingles: [
+                { q: "What is the past tense of the verb 'go'?", options: ["goed", "went", "gone", "going"], correct: 1 },
+                { q: "Choose the correct indefinite article for 'apple':", options: ["a", "an", "the", "some"], correct: 1 },
+                { q: "Translate to English: 'Libro'", options: ["Table", "Pen", "Book", "Notebook"], correct: 2 }
+            ],
+            ciencias: [
+                { q: "¿Cuál es la unidad básica estructural y funcional de todos los seres vivos?", options: ["El átomo", "La célula", "El tejido", "El órgano"], correct: 1 },
+                { q: "¿Qué gas absorben las plantas de la atmósfera durante el proceso de fotosíntesis?", options: ["Oxígeno", "Nitrógeno", "Dióxido de carbono", "Hidrógeno"], correct: 2 },
+                { q: "¿Cuál es el planeta más cercano al Sol en nuestro sistema solar?", options: ["Venus", "Marte", "Mercurio", "Júpiter"], correct: 2 }
+            ],
+            sociales: [
+                { q: "¿En qué año se firmó la Declaración de Independencia de Centroamérica?", options: ["1821", "1810", "1838", "1900"], correct: 0 },
+                { q: "¿Cuál es el río más largo del mundo?", options: ["Río Nilo", "Río Amazonas", "Río Mississippi", "Río Yangtsé"], correct: 1 },
+                { q: "¿Qué civilización mesoamericana construyó la ciudad de Chichén Itzá?", options: ["Inca", "Azteca", "Maya", "Olmeca"], correct: 2 }
+            ],
+            civica: [
+                { q: "¿Cómo se llama el conjunto de normas fundamentales que rigen un Estado democrático?", options: ["Código Penal", "La Constitución", "Reglamento Escolar", "Ley de Tránsito"], correct: 1 },
+                { q: "¿Cuál es considerado el pilar fundamental de la convivencia pacífica en sociedad?", options: ["El dinero", "El respeto a los derechos humanos", "La competencia", "El poder político"], correct: 1 },
+                { q: "¿Qué valor cívico implica cumplir con las obligaciones y deberes asignados?", options: ["Puntualidad", "Responsabilidad", "Solidaridad", "Tolerancia"], correct: 1 }
+            ]
+        };
+
+        let currentExam = {
+            subject: '',
+            questions: [],
+            currentIndex: 0,
+            score: 0,
+            timer: null,
+            timeLeft: 30
+        };
+
+        function startExam(subjectId) {
+            const qs = examQuestionsBank[subjectId];
+            if(!qs) return;
+            currentExam = {
+                subject: subjectId,
+                questions: [...qs],
+                currentIndex: 0,
+                score: 0,
+                timeLeft: 30
+            };
+            document.getElementById('examSetupCard').classList.add('hidden');
+            document.getElementById('examActiveCard').classList.remove('hidden');
+            document.getElementById('examResultCard').classList.add('hidden');
+            renderExamQuestion();
+        }
+
+        function renderExamQuestion() {
+            clearInterval(currentExam.timer);
+            const q = currentExam.questions[currentExam.currentIndex];
+            document.getElementById('examQuestionNum').textContent = 'Pregunta ' + (currentExam.currentIndex + 1) + ' de ' + currentExam.questions.length;
+            document.getElementById('examQuestionText').textContent = q.q;
+            
+            const optionsGrid = document.getElementById('examOptionsGrid');
+            optionsGrid.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-left p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/50 font-medium text-sm text-slate-800 transition flex items-center justify-between';
+                btn.innerHTML = '<span>' + String.fromCharCode(65 + idx) + '. ' + opt + '</span> <span class="text-xs text-slate-400 font-mono">Seleccionar</span>';
+                btn.onclick = () => answerExamQuestion(idx);
+                optionsGrid.appendChild(btn);
+            });
+
+            currentExam.timeLeft = 30;
+            document.getElementById('examTimerDisplay').textContent = currentExam.timeLeft + 's';
+            currentExam.timer = setInterval(() => {
+                currentExam.timeLeft--;
+                document.getElementById('examTimerDisplay').textContent = currentExam.timeLeft + 's';
+                if(currentExam.timeLeft <= 0) {
+                    clearInterval(currentExam.timer);
+                    answerExamQuestion(-1);
+                }
+            }, 1000);
+        }
+
+        function answerExamQuestion(selectedIndex) {
+            clearInterval(currentExam.timer);
+            const q = currentExam.questions[currentExam.currentIndex];
+            if(selectedIndex === q.correct) {
+                currentExam.score++;
+            }
+            currentExam.currentIndex++;
+            if(currentExam.currentIndex < currentExam.questions.length) {
+                renderExamQuestion();
+            } else {
+                finishExam();
+            }
+        }
+
+        function finishExam() {
+            document.getElementById('examActiveCard').classList.add('hidden');
+            document.getElementById('examResultCard').classList.remove('hidden');
+            
+            const totalQ = currentExam.questions.length;
+            const score = currentExam.score;
+            const passed = score >= Math.ceil(totalQ / 2);
+
+            document.getElementById('examResultScore').textContent = score + ' / ' + totalQ + ' Correctas';
+            const msgEl = document.getElementById('examResultMsg');
+            
+            if(passed) {
+                const xpGain = 150;
+                const coinGain = 40;
+                window.userXP = (window.userXP || 0) + xpGain;
+                window.userCoins = (window.userCoins || 0) + coinGain;
+                updateRpgDisplay();
+                saveUserData();
+                msgEl.textContent = '🎉 ¡Excelente trabajo! Aprobaste el examen socrático. Ganaste +' + xpGain + ' XP y +' + coinGain + ' 🪙.';
+            } else {
+                msgEl.textContent = '📚 ¡Sigue practicando! Repasa con nuestros tutores IA en las materias y vuelve a intentarlo.';
+            }
+        }
+
+        function resetExamSelection() {
+            document.getElementById('examSetupCard').classList.remove('hidden');
+            document.getElementById('examActiveCard').classList.add('hidden');
+            document.getElementById('examResultCard').classList.add('hidden');
+        }
+    
+        // SPEED RUN ARCADE ENGINE
+        let speedGame = {
+            active: false,
+            score: 0,
+            timeLeft: 60,
+            timer: null,
+            currentQ: null
+        };
+
+        const allSpeedQuestions = [
+            { q: "¿Cuánto es 8 x 7?", options: ["54", "56", "64", "48"], correct: 1 },
+            { q: "¿Cuál es la capital de Honduras?", options: ["San Pedro Sula", "Tegucigalpa", "La Ceiba", "Comayagua"], correct: 1 },
+            { q: "What is the English word for 'Perro'?", options: ["Cat", "Dog", "Bird", "Fish"], correct: 1 },
+            { q: "¿Qué órgano bombea la sangre en el cuerpo humano?", options: ["Cerebro", "Pulmón", "Corazón", "Hígado"], correct: 2 },
+            { q: "¿En qué año se descubrió América?", options: ["1492", "1500", "1821", "1789"], correct: 0 },
+            { q: "¿Cuál es el sinónimo de 'Rápido'?", options: ["Lento", "Veloz", "Pesado", "Triste"], correct: 1 },
+            { q: "¿Cuánto es 15 + 27?", options: ["42", "38", "45", "40"], correct: 0 },
+            { q: "¿Cuál es el elemento químico del agua?", options: ["CO2", "H2O", "O2", "NaCl"], correct: 1 },
+            { q: "Translate: 'Thank you'", options: ["Hola", "Adiós", "Gracias", "Por favor"], correct: 2 },
+            { q: "¿Cuántos lados tiene un triángulo?", options: ["3", "4", "5", "6"], correct: 0 }
+        ];
+
+        function startSpeedRun() {
+            speedGame = {
+                active: true,
+                score: 0,
+                timeLeft: 60,
+                timer: null,
+                currentQ: null
+            };
+            document.getElementById('speedStartCard').classList.add('hidden');
+            document.getElementById('speedActiveCard').classList.remove('hidden');
+            document.getElementById('speedResultCard').classList.add('hidden');
+            
+            document.getElementById('speedScoreBadge').textContent = 'Aciertos: 0';
+            document.getElementById('speedTimerDisplay').textContent = '60s';
+
+            nextSpeedQuestion();
+
+            speedGame.timer = setInterval(() => {
+                speedGame.timeLeft--;
+                document.getElementById('speedTimerDisplay').textContent = speedGame.timeLeft + 's';
+                if(speedGame.timeLeft <= 0) {
+                    endSpeedRun();
+                }
+            }, 1000);
+        }
+
+        function nextSpeedQuestion() {
+            if(!speedGame.active) return;
+            const randIdx = Math.floor(Math.random() * allSpeedQuestions.length);
+            const q = allSpeedQuestions[randIdx];
+            speedGame.currentQ = q;
+
+            document.getElementById('speedQuestionText').textContent = q.q;
+            const grid = document.getElementById('speedOptionsGrid');
+            grid.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-left p-3.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50/50 font-medium text-sm text-slate-800 transition flex items-center justify-between';
+                btn.innerHTML = '<span>' + String.fromCharCode(65 + idx) + '. ' + opt + '</span>';
+                btn.onclick = () => answerSpeedQuestion(idx);
+                grid.appendChild(btn);
+            });
+        }
+
+        function answerSpeedQuestion(selectedIndex) {
+            if(!speedGame.active) return;
+            if(selectedIndex === speedGame.currentQ.correct) {
+                speedGame.score++;
+                document.getElementById('speedScoreBadge').textContent = 'Aciertos: ' + speedGame.score;
+            }
+            nextSpeedQuestion();
+        }
+
+        function endSpeedRun() {
+            speedGame.active = false;
+            clearInterval(speedGame.timer);
+
+            document.getElementById('speedActiveCard').classList.add('hidden');
+            document.getElementById('speedResultCard').classList.remove('hidden');
+
+            document.getElementById('speedFinalScore').textContent = speedGame.score + ' Aciertos';
+            
+            const xpEarned = speedGame.score * 10;
+            const coinsEarned = speedGame.score * 5;
+
+            window.userXP = (window.userXP || 0) + xpEarned;
+            window.userCoins = (window.userCoins || 0) + coinsEarned;
+            updateRpgDisplay();
+            saveUserData();
+
+            document.getElementById('speedRewardSummary').textContent = '+' + xpEarned + ' XP | +' + coinsEarned + ' 🪙 ganados';
+            
+            // update record display
+            const currentRecord = parseInt(localStorage.getItem('eddu_speed_record') || '0');
+            if(speedGame.score > currentRecord) {
+                localStorage.setItem('eddu_speed_record', speedGame.score);
+                document.getElementById('speedRecordDisplay').textContent = speedGame.score + ' Aciertos (¡Nuevo!)';
+            } else {
+                document.getElementById('speedRecordDisplay').textContent = currentRecord + ' Aciertos';
+            }
+        }
+
+        function resetSpeedRun() {
+            document.getElementById('speedStartCard').classList.remove('hidden');
+            document.getElementById('speedResultCard').classList.add('hidden');
+            const record = localStorage.getItem('eddu_speed_record') || '0';
+            document.getElementById('speedRecordDisplay').textContent = record + ' Aciertos';
+        }
+
+    </script>
+
+
+</body>
+</html>
